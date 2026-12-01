@@ -55,13 +55,23 @@ def visit_dir(tmp_path):
     return v
 
 
-def test_offline_report(visit_dir, capsys):
+def test_offline_report(visit_dir, capsys, monkeypatch):
+    monkeypatch.setattr("pdml.wrist_model.MAX_OUT_OF_RANGE", 1.0)    # see the next test for the guard itself
     visit.main([str(visit_dir)])
     rep = json.loads((visit_dir / "report.json").read_text())
     assert rep["wrist"]["model"] == "wrist_both" and rep["wrist"]["feature_coverage"] == 1.0
-    assert 0 <= rep["combined"]["probability"] <= 1
+    assert 0 <= rep["combined"]["probability"] <= 1 and "wrist" in rep["combined"]["sensors_used"]
     assert any(m["name"] == "gait_cadence" for m in rep["gait"]) and rep["missing"] == []
     assert "Wrist model wrist_both" in (visit_dir / "report.txt").read_text()
+
+
+def test_wrist_unlike_pads_is_left_out_of_the_score(visit_dir):
+    """These fake bands sit still through every task, nothing like a PADS person: no wrist probability is used."""
+    visit.main([str(visit_dir)])
+    rep = json.loads((visit_dir / "report.json").read_text())
+    assert rep["wrist"]["usable"] is False and rep["wrist"]["out_of_range_fraction"] > 0.05
+    assert "wrist" not in rep["combined"]["sensors_used"]
+    assert "WRIST RESULT NOT USED" in (visit_dir / "report.txt").read_text()
 
 
 def test_upload_puts_every_part_in_one_session(visit_dir, monkeypatch):

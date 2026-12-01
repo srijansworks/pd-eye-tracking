@@ -59,7 +59,7 @@ def _say(text: str, on: bool) -> None:
 
 
 def run(out: Path, port: int = 5005, tasks=TASKS, ready_s: float = 4.0, speak: bool = False,
-        wait_for_stick_s: float = 15.0, noise_floor: bool = False) -> dict:
+        wait_for_stick_s: float = 15.0, noise_floor: bool = False, confirm=None) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     stop, progress = threading.Event(), {"samples": 0}
     total = sum(t.seconds + ready_s for t in tasks) + wait_for_stick_s + 10
@@ -82,7 +82,7 @@ def run(out: Path, port: int = 5005, tasks=TASKS, ready_s: float = 4.0, speak: b
             time.sleep(NOISE_FLOOR.seconds)
             windows.append({"task": NOISE_FLOOR.task, "pads_task": "", "start_utc_ms": start, "end_utc_ms": time.time() * 1000.0})
             _say("Now strap the bands on, snug but comfortable.", speak)
-            input("Press Enter when the bands are on... ")
+            (confirm or input)("Press Enter when the bands are on... ")
         for i, t in enumerate(tasks, 1):
             _say(f"Task {i} of {len(tasks)}. {t.instruction}", speak)
             time.sleep(ready_s)

@@ -7,29 +7,9 @@ import numpy as np
 import pytest
 
 from pdml.gait import build_batch, load_csv
+from pdml.gait import synthetic_walk_csv as _walk_csv
 
 SCHEMA = Path(__file__).resolve().parents[2] / "docs" / "schema" / "measurement-batch.v1.schema.json"
-
-
-def _walk_csv(path, cadence=110.0, cv=0.03, seconds=40, seed=0):
-    rng = np.random.default_rng(seed)
-    step = 60.0 / cadence
-    times = np.cumsum(rng.normal(step, cv * step, int(seconds / step) + 2))
-    fs = 100
-    t = np.arange(0, times[-1], 1 / fs)
-    vert = np.zeros_like(t)
-    for i, ts in enumerate(times):               # a heel-strike bump per step, left/right slightly different
-        amp = 3.0 if i % 2 else 2.4
-        vert += amp * np.exp(-0.5 * ((t - ts) / 0.06) ** 2)
-    acc = np.column_stack([0.3 * vert, 9.81 + vert, 0.2 * np.sin(2 * np.pi * t / (2 * step))])
-    R = np.array([[0.8, -0.6, 0], [0.6, 0.8, 0], [0, 0, 1]])          # phone tilted in the pocket
-    acc = acc @ R.T + rng.normal(0, 0.15, acc.shape)
-    t_ns = (1.7e18 + t * 1e9).astype(np.int64)
-    with open(path, "w") as f:
-        f.write("time,seconds_elapsed,z,y,x\n")
-        for i in range(len(t)):
-            f.write(f"{t_ns[i]},{t[i]:.4f},{acc[i, 2]:.4f},{acc[i, 1]:.4f},{acc[i, 0]:.4f}\n")
-    return np.diff(times[:-1])
 
 
 def test_load_detects_nanoseconds(tmp_path):

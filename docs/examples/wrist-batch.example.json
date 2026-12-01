@@ -1,0 +1,1461 @@
+{
+  "schema_version": "1.0",
+  "session_id": "00000000-0000-4000-8000-000000000000",
+  "recording": {
+    "modality": "wrist",
+    "started_at": "2026-12-01T16:34:37.936Z",
+    "ended_at": "2026-12-01T16:35:55.926Z",
+    "sample_rate_hz": 100.0,
+    "protocol": "wrist_pads_v1",
+    "is_synthetic": true,
+    "clock": {
+      "source": "udp_min_delay",
+      "offset_ms": 1796142845137.979,
+      "sync_event": null
+    },
+    "device_info": {
+      "model": "M5StickS3 (M5Unified IMU)",
+      "firmware": "m5stick_wrist",
+      "placement": "left wrist"
+    },
+    "quality": {
+      "flags": [],
+      "dropped_samples": 140,
+      "expected_samples": 7170,
+      "effective_rate_hz": 98.08,
+      "clock_offset_spread_ms": 5.2490234375,
+      "skipped_tasks": [],
+      "gravity_removed": true,
+      "noise_floor_acc_rms_g": 0.02640461997405069,
+      "noise_floor_gyro_rms_rad_s": 0.40032369619826924
+    }
+  },
+  "measurements": [
+    {
+      "name": "acc_rms",
+      "value": 0.026405,
+      "unit": "g",
+      "task": "noise_floor",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": ""
+      }
+    },
+    {
+      "name": "acc_power_low_1_3hz",
+      "value": -5.592267,
+      "unit": "log10 g^2",
+      "task": "noise_floor",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": ""
+      }
+    },
+    {
+      "name": "acc_relpower_low_1_3hz",
+      "value": 0.004076,
+      "unit": "ratio",
+      "task": "noise_floor",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": ""
+      }
+    },
+    {
+      "name": "acc_power_tremor_3_7hz",
+      "value": -3.205904,
+      "unit": "log10 g^2",
+      "task": "noise_floor",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": ""
+      }
+    },
+    {
+      "name": "acc_relpower_tremor_3_7hz",
+      "value": 0.992277,
+      "unit": "ratio",
+      "task": "noise_floor",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": ""
+      }
+    },
+    {
+      "name": "acc_power_high_7_12hz",
+      "value": -5.794699,
+      "unit": "log10 g^2",
+      "task": "noise_floor",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": ""
+      }
+    },
+    {
+      "name": "acc_relpower_high_7_12hz",
+      "value": 0.002558,
+      "unit": "ratio",
+      "task": "noise_floor",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": ""
+      }
+    },
+    {
+      "name": "acc_peak_freq",
+      "value": 5.078125,
+      "unit": "Hz",
+      "task": "noise_floor",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": ""
+      }
+    },
+    {
+      "name": "acc_peak_prominence",
+      "value": 1521.458621,
+      "unit": "1",
+      "task": "noise_floor",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": ""
+      }
+    },
+    {
+      "name": "acc_spectral_entropy",
+      "value": 0.286716,
+      "unit": "ratio",
+      "task": "noise_floor",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": ""
+      }
+    },
+    {
+      "name": "acc_jerk_rms",
+      "value": 0.921091,
+      "unit": "g/s",
+      "task": "noise_floor",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": ""
+      }
+    },
+    {
+      "name": "gyro_rms",
+      "value": 0.400324,
+      "unit": "rad/s",
+      "task": "noise_floor",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": ""
+      }
+    },
+    {
+      "name": "gyro_power_low_1_3hz",
+      "value": -4.426657,
+      "unit": "log10 rad/s^2",
+      "task": "noise_floor",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": ""
+      }
+    },
+    {
+      "name": "gyro_relpower_low_1_3hz",
+      "value": 0.000251,
+      "unit": "ratio",
+      "task": "noise_floor",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": ""
+      }
+    },
+    {
+      "name": "gyro_power_tremor_3_7hz",
+      "value": -0.82583,
+      "unit": "log10 rad/s^2",
+      "task": "noise_floor",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": ""
+      }
+    },
+    {
+      "name": "gyro_relpower_tremor_3_7hz",
+      "value": 0.999225,
+      "unit": "ratio",
+      "task": "noise_floor",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": ""
+      }
+    },
+    {
+      "name": "gyro_power_high_7_12hz",
+      "value": -4.21974,
+      "unit": "log10 rad/s^2",
+      "task": "noise_floor",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": ""
+      }
+    },
+    {
+      "name": "gyro_relpower_high_7_12hz",
+      "value": 0.000403,
+      "unit": "ratio",
+      "task": "noise_floor",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": ""
+      }
+    },
+    {
+      "name": "gyro_peak_freq",
+      "value": 5.078125,
+      "unit": "Hz",
+      "task": "noise_floor",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": ""
+      }
+    },
+    {
+      "name": "gyro_peak_prominence",
+      "value": 12172.171036,
+      "unit": "1",
+      "task": "noise_floor",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": ""
+      }
+    },
+    {
+      "name": "gyro_spectral_entropy",
+      "value": 0.263566,
+      "unit": "ratio",
+      "task": "noise_floor",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": ""
+      }
+    },
+    {
+      "name": "gyro_jerk_rms",
+      "value": 12.127613,
+      "unit": "rad/s/s",
+      "task": "noise_floor",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": ""
+      }
+    },
+    {
+      "name": "acc_rms",
+      "value": 0.025811,
+      "unit": "g",
+      "task": "relaxed",
+      "confidence": 0.927,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "Relaxed"
+      }
+    },
+    {
+      "name": "acc_power_low_1_3hz",
+      "value": -5.501941,
+      "unit": "log10 g^2",
+      "task": "relaxed",
+      "confidence": 0.927,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "Relaxed"
+      }
+    },
+    {
+      "name": "acc_relpower_low_1_3hz",
+      "value": 0.005029,
+      "unit": "ratio",
+      "task": "relaxed",
+      "confidence": 0.927,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "Relaxed"
+      }
+    },
+    {
+      "name": "acc_power_tremor_3_7hz",
+      "value": -3.20707,
+      "unit": "log10 g^2",
+      "task": "relaxed",
+      "confidence": 0.927,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "Relaxed"
+      }
+    },
+    {
+      "name": "acc_relpower_tremor_3_7hz",
+      "value": 0.99156,
+      "unit": "ratio",
+      "task": "relaxed",
+      "confidence": 0.927,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "Relaxed"
+      }
+    },
+    {
+      "name": "acc_power_high_7_12hz",
+      "value": -5.879384,
+      "unit": "log10 g^2",
+      "task": "relaxed",
+      "confidence": 0.927,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "Relaxed"
+      }
+    },
+    {
+      "name": "acc_relpower_high_7_12hz",
+      "value": 0.002109,
+      "unit": "ratio",
+      "task": "relaxed",
+      "confidence": 0.927,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "Relaxed"
+      }
+    },
+    {
+      "name": "acc_peak_freq",
+      "value": 5.078125,
+      "unit": "Hz",
+      "task": "relaxed",
+      "confidence": 0.927,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "Relaxed"
+      }
+    },
+    {
+      "name": "acc_peak_prominence",
+      "value": 1094.445413,
+      "unit": "1",
+      "task": "relaxed",
+      "confidence": 0.927,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "Relaxed"
+      }
+    },
+    {
+      "name": "acc_spectral_entropy",
+      "value": 0.290452,
+      "unit": "ratio",
+      "task": "relaxed",
+      "confidence": 0.927,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "Relaxed"
+      }
+    },
+    {
+      "name": "acc_jerk_rms",
+      "value": 0.913119,
+      "unit": "g/s",
+      "task": "relaxed",
+      "confidence": 0.927,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "Relaxed"
+      }
+    },
+    {
+      "name": "gyro_rms",
+      "value": 0.391742,
+      "unit": "rad/s",
+      "task": "relaxed",
+      "confidence": 0.927,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "Relaxed"
+      }
+    },
+    {
+      "name": "gyro_power_low_1_3hz",
+      "value": -4.393441,
+      "unit": "log10 rad/s^2",
+      "task": "relaxed",
+      "confidence": 0.927,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "Relaxed"
+      }
+    },
+    {
+      "name": "gyro_relpower_low_1_3hz",
+      "value": 0.000271,
+      "unit": "ratio",
+      "task": "relaxed",
+      "confidence": 0.927,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "Relaxed"
+      }
+    },
+    {
+      "name": "gyro_power_tremor_3_7hz",
+      "value": -0.826471,
+      "unit": "log10 rad/s^2",
+      "task": "relaxed",
+      "confidence": 0.927,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "Relaxed"
+      }
+    },
+    {
+      "name": "gyro_relpower_tremor_3_7hz",
+      "value": 0.999067,
+      "unit": "ratio",
+      "task": "relaxed",
+      "confidence": 0.927,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "Relaxed"
+      }
+    },
+    {
+      "name": "gyro_power_high_7_12hz",
+      "value": -4.107017,
+      "unit": "log10 rad/s^2",
+      "task": "relaxed",
+      "confidence": 0.927,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "Relaxed"
+      }
+    },
+    {
+      "name": "gyro_relpower_high_7_12hz",
+      "value": 0.000524,
+      "unit": "ratio",
+      "task": "relaxed",
+      "confidence": 0.927,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "Relaxed"
+      }
+    },
+    {
+      "name": "gyro_peak_freq",
+      "value": 5.078125,
+      "unit": "Hz",
+      "task": "relaxed",
+      "confidence": 0.927,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "Relaxed"
+      }
+    },
+    {
+      "name": "gyro_peak_prominence",
+      "value": 9619.27394,
+      "unit": "1",
+      "task": "relaxed",
+      "confidence": 0.927,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "Relaxed"
+      }
+    },
+    {
+      "name": "gyro_spectral_entropy",
+      "value": 0.264255,
+      "unit": "ratio",
+      "task": "relaxed",
+      "confidence": 0.927,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "Relaxed"
+      }
+    },
+    {
+      "name": "gyro_jerk_rms",
+      "value": 12.133961,
+      "unit": "rad/s/s",
+      "task": "relaxed",
+      "confidence": 0.927,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "Relaxed"
+      }
+    },
+    {
+      "name": "acc_rms",
+      "value": 0.025566,
+      "unit": "g",
+      "task": "relaxed_task",
+      "confidence": 0.829,
+      "quality_flags": [
+        "dropped_samples"
+      ],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "RelaxedTask"
+      }
+    },
+    {
+      "name": "acc_power_low_1_3hz",
+      "value": -5.196327,
+      "unit": "log10 g^2",
+      "task": "relaxed_task",
+      "confidence": 0.829,
+      "quality_flags": [
+        "dropped_samples"
+      ],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "RelaxedTask"
+      }
+    },
+    {
+      "name": "acc_relpower_low_1_3hz",
+      "value": 0.010334,
+      "unit": "ratio",
+      "task": "relaxed_task",
+      "confidence": 0.829,
+      "quality_flags": [
+        "dropped_samples"
+      ],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "RelaxedTask"
+      }
+    },
+    {
+      "name": "acc_power_tremor_3_7hz",
+      "value": -3.218031,
+      "unit": "log10 g^2",
+      "task": "relaxed_task",
+      "confidence": 0.829,
+      "quality_flags": [
+        "dropped_samples"
+      ],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "RelaxedTask"
+      }
+    },
+    {
+      "name": "acc_relpower_tremor_3_7hz",
+      "value": 0.983049,
+      "unit": "ratio",
+      "task": "relaxed_task",
+      "confidence": 0.829,
+      "quality_flags": [
+        "dropped_samples"
+      ],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "RelaxedTask"
+      }
+    },
+    {
+      "name": "acc_power_high_7_12hz",
+      "value": -5.602183,
+      "unit": "log10 g^2",
+      "task": "relaxed_task",
+      "confidence": 0.829,
+      "quality_flags": [
+        "dropped_samples"
+      ],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "RelaxedTask"
+      }
+    },
+    {
+      "name": "acc_relpower_high_7_12hz",
+      "value": 0.004059,
+      "unit": "ratio",
+      "task": "relaxed_task",
+      "confidence": 0.829,
+      "quality_flags": [
+        "dropped_samples"
+      ],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "RelaxedTask"
+      }
+    },
+    {
+      "name": "acc_peak_freq",
+      "value": 5.078125,
+      "unit": "Hz",
+      "task": "relaxed_task",
+      "confidence": 0.829,
+      "quality_flags": [
+        "dropped_samples"
+      ],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "RelaxedTask"
+      }
+    },
+    {
+      "name": "acc_peak_prominence",
+      "value": 547.665248,
+      "unit": "1",
+      "task": "relaxed_task",
+      "confidence": 0.829,
+      "quality_flags": [
+        "dropped_samples"
+      ],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "RelaxedTask"
+      }
+    },
+    {
+      "name": "acc_spectral_entropy",
+      "value": 0.312909,
+      "unit": "ratio",
+      "task": "relaxed_task",
+      "confidence": 0.829,
+      "quality_flags": [
+        "dropped_samples"
+      ],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "RelaxedTask"
+      }
+    },
+    {
+      "name": "acc_jerk_rms",
+      "value": 0.911347,
+      "unit": "g/s",
+      "task": "relaxed_task",
+      "confidence": 0.829,
+      "quality_flags": [
+        "dropped_samples"
+      ],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "RelaxedTask"
+      }
+    },
+    {
+      "name": "gyro_rms",
+      "value": 0.392511,
+      "unit": "rad/s",
+      "task": "relaxed_task",
+      "confidence": 0.829,
+      "quality_flags": [
+        "dropped_samples"
+      ],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "RelaxedTask"
+      }
+    },
+    {
+      "name": "gyro_power_low_1_3hz",
+      "value": -4.134643,
+      "unit": "log10 rad/s^2",
+      "task": "relaxed_task",
+      "confidence": 0.829,
+      "quality_flags": [
+        "dropped_samples"
+      ],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "RelaxedTask"
+      }
+    },
+    {
+      "name": "gyro_relpower_low_1_3hz",
+      "value": 0.000497,
+      "unit": "ratio",
+      "task": "relaxed_task",
+      "confidence": 0.829,
+      "quality_flags": [
+        "dropped_samples"
+      ],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "RelaxedTask"
+      }
+    },
+    {
+      "name": "gyro_power_tremor_3_7hz",
+      "value": -0.831945,
+      "unit": "log10 rad/s^2",
+      "task": "relaxed_task",
+      "confidence": 0.829,
+      "quality_flags": [
+        "dropped_samples"
+      ],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "RelaxedTask"
+      }
+    },
+    {
+      "name": "gyro_relpower_tremor_3_7hz",
+      "value": 0.99789,
+      "unit": "ratio",
+      "task": "relaxed_task",
+      "confidence": 0.829,
+      "quality_flags": [
+        "dropped_samples"
+      ],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "RelaxedTask"
+      }
+    },
+    {
+      "name": "gyro_power_high_7_12hz",
+      "value": -3.702266,
+      "unit": "log10 rad/s^2",
+      "task": "relaxed_task",
+      "confidence": 0.829,
+      "quality_flags": [
+        "dropped_samples"
+      ],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "RelaxedTask"
+      }
+    },
+    {
+      "name": "gyro_relpower_high_7_12hz",
+      "value": 0.001345,
+      "unit": "ratio",
+      "task": "relaxed_task",
+      "confidence": 0.829,
+      "quality_flags": [
+        "dropped_samples"
+      ],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "RelaxedTask"
+      }
+    },
+    {
+      "name": "gyro_peak_freq",
+      "value": 5.078125,
+      "unit": "Hz",
+      "task": "relaxed_task",
+      "confidence": 0.829,
+      "quality_flags": [
+        "dropped_samples"
+      ],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "RelaxedTask"
+      }
+    },
+    {
+      "name": "gyro_peak_prominence",
+      "value": 4223.407823,
+      "unit": "1",
+      "task": "relaxed_task",
+      "confidence": 0.829,
+      "quality_flags": [
+        "dropped_samples"
+      ],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "RelaxedTask"
+      }
+    },
+    {
+      "name": "gyro_spectral_entropy",
+      "value": 0.268327,
+      "unit": "ratio",
+      "task": "relaxed_task",
+      "confidence": 0.829,
+      "quality_flags": [
+        "dropped_samples"
+      ],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "RelaxedTask"
+      }
+    },
+    {
+      "name": "gyro_jerk_rms",
+      "value": 12.098784,
+      "unit": "rad/s/s",
+      "task": "relaxed_task",
+      "confidence": 0.829,
+      "quality_flags": [
+        "dropped_samples"
+      ],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "RelaxedTask"
+      }
+    },
+    {
+      "name": "acc_rms",
+      "value": 0.025994,
+      "unit": "g",
+      "task": "stretch_hold",
+      "confidence": 0.902,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "StretchHold"
+      }
+    },
+    {
+      "name": "acc_power_low_1_3hz",
+      "value": -5.273213,
+      "unit": "log10 g^2",
+      "task": "stretch_hold",
+      "confidence": 0.902,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "StretchHold"
+      }
+    },
+    {
+      "name": "acc_relpower_low_1_3hz",
+      "value": 0.008562,
+      "unit": "ratio",
+      "task": "stretch_hold",
+      "confidence": 0.902,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "StretchHold"
+      }
+    },
+    {
+      "name": "acc_power_tremor_3_7hz",
+      "value": -3.211447,
+      "unit": "log10 g^2",
+      "task": "stretch_hold",
+      "confidence": 0.902,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "StretchHold"
+      }
+    },
+    {
+      "name": "acc_relpower_tremor_3_7hz",
+      "value": 0.987001,
+      "unit": "ratio",
+      "task": "stretch_hold",
+      "confidence": 0.902,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "StretchHold"
+      }
+    },
+    {
+      "name": "acc_power_high_7_12hz",
+      "value": -5.786199,
+      "unit": "log10 g^2",
+      "task": "stretch_hold",
+      "confidence": 0.902,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "StretchHold"
+      }
+    },
+    {
+      "name": "acc_relpower_high_7_12hz",
+      "value": 0.002628,
+      "unit": "ratio",
+      "task": "stretch_hold",
+      "confidence": 0.902,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "StretchHold"
+      }
+    },
+    {
+      "name": "acc_peak_freq",
+      "value": 5.078125,
+      "unit": "Hz",
+      "task": "stretch_hold",
+      "confidence": 0.902,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "StretchHold"
+      }
+    },
+    {
+      "name": "acc_peak_prominence",
+      "value": 763.807651,
+      "unit": "1",
+      "task": "stretch_hold",
+      "confidence": 0.902,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "StretchHold"
+      }
+    },
+    {
+      "name": "acc_spectral_entropy",
+      "value": 0.301636,
+      "unit": "ratio",
+      "task": "stretch_hold",
+      "confidence": 0.902,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "StretchHold"
+      }
+    },
+    {
+      "name": "acc_jerk_rms",
+      "value": 0.919929,
+      "unit": "g/s",
+      "task": "stretch_hold",
+      "confidence": 0.902,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "StretchHold"
+      }
+    },
+    {
+      "name": "gyro_rms",
+      "value": 0.402186,
+      "unit": "rad/s",
+      "task": "stretch_hold",
+      "confidence": 0.902,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "StretchHold"
+      }
+    },
+    {
+      "name": "gyro_power_low_1_3hz",
+      "value": -4.139548,
+      "unit": "log10 rad/s^2",
+      "task": "stretch_hold",
+      "confidence": 0.902,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "StretchHold"
+      }
+    },
+    {
+      "name": "gyro_relpower_low_1_3hz",
+      "value": 0.000489,
+      "unit": "ratio",
+      "task": "stretch_hold",
+      "confidence": 0.902,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "StretchHold"
+      }
+    },
+    {
+      "name": "gyro_power_tremor_3_7hz",
+      "value": -0.829417,
+      "unit": "log10 rad/s^2",
+      "task": "stretch_hold",
+      "confidence": 0.902,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "StretchHold"
+      }
+    },
+    {
+      "name": "gyro_relpower_tremor_3_7hz",
+      "value": 0.998449,
+      "unit": "ratio",
+      "task": "stretch_hold",
+      "confidence": 0.902,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "StretchHold"
+      }
+    },
+    {
+      "name": "gyro_power_high_7_12hz",
+      "value": -3.900667,
+      "unit": "log10 rad/s^2",
+      "task": "stretch_hold",
+      "confidence": 0.902,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "StretchHold"
+      }
+    },
+    {
+      "name": "gyro_relpower_high_7_12hz",
+      "value": 0.000847,
+      "unit": "ratio",
+      "task": "stretch_hold",
+      "confidence": 0.902,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "StretchHold"
+      }
+    },
+    {
+      "name": "gyro_peak_freq",
+      "value": 5.078125,
+      "unit": "Hz",
+      "task": "stretch_hold",
+      "confidence": 0.902,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "StretchHold"
+      }
+    },
+    {
+      "name": "gyro_peak_prominence",
+      "value": 5927.71714,
+      "unit": "1",
+      "task": "stretch_hold",
+      "confidence": 0.902,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "StretchHold"
+      }
+    },
+    {
+      "name": "gyro_spectral_entropy",
+      "value": 0.266275,
+      "unit": "ratio",
+      "task": "stretch_hold",
+      "confidence": 0.902,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "StretchHold"
+      }
+    },
+    {
+      "name": "gyro_jerk_rms",
+      "value": 12.135955,
+      "unit": "rad/s/s",
+      "task": "stretch_hold",
+      "confidence": 0.902,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "StretchHold"
+      }
+    },
+    {
+      "name": "acc_rms",
+      "value": 0.02614,
+      "unit": "g",
+      "task": "touch_nose",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "TouchNose"
+      }
+    },
+    {
+      "name": "acc_power_low_1_3hz",
+      "value": -5.549966,
+      "unit": "log10 g^2",
+      "task": "touch_nose",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "TouchNose"
+      }
+    },
+    {
+      "name": "acc_relpower_low_1_3hz",
+      "value": 0.00442,
+      "unit": "ratio",
+      "task": "touch_nose",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "TouchNose"
+      }
+    },
+    {
+      "name": "acc_power_tremor_3_7hz",
+      "value": -3.198896,
+      "unit": "log10 g^2",
+      "task": "touch_nose",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "TouchNose"
+      }
+    },
+    {
+      "name": "acc_relpower_tremor_3_7hz",
+      "value": 0.992062,
+      "unit": "ratio",
+      "task": "touch_nose",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "TouchNose"
+      }
+    },
+    {
+      "name": "acc_power_high_7_12hz",
+      "value": -5.806562,
+      "unit": "log10 g^2",
+      "task": "touch_nose",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "TouchNose"
+      }
+    },
+    {
+      "name": "acc_relpower_high_7_12hz",
+      "value": 0.002448,
+      "unit": "ratio",
+      "task": "touch_nose",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "TouchNose"
+      }
+    },
+    {
+      "name": "acc_peak_freq",
+      "value": 5.078125,
+      "unit": "Hz",
+      "task": "touch_nose",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "TouchNose"
+      }
+    },
+    {
+      "name": "acc_peak_prominence",
+      "value": 1379.49255,
+      "unit": "1",
+      "task": "touch_nose",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "TouchNose"
+      }
+    },
+    {
+      "name": "acc_spectral_entropy",
+      "value": 0.287884,
+      "unit": "ratio",
+      "task": "touch_nose",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "TouchNose"
+      }
+    },
+    {
+      "name": "acc_jerk_rms",
+      "value": 0.927625,
+      "unit": "g/s",
+      "task": "touch_nose",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "TouchNose"
+      }
+    },
+    {
+      "name": "gyro_rms",
+      "value": 0.404013,
+      "unit": "rad/s",
+      "task": "touch_nose",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "TouchNose"
+      }
+    },
+    {
+      "name": "gyro_power_low_1_3hz",
+      "value": -4.380421,
+      "unit": "log10 rad/s^2",
+      "task": "touch_nose",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "TouchNose"
+      }
+    },
+    {
+      "name": "gyro_relpower_low_1_3hz",
+      "value": 0.000279,
+      "unit": "ratio",
+      "task": "touch_nose",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "TouchNose"
+      }
+    },
+    {
+      "name": "gyro_power_tremor_3_7hz",
+      "value": -0.826376,
+      "unit": "log10 rad/s^2",
+      "task": "touch_nose",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "TouchNose"
+      }
+    },
+    {
+      "name": "gyro_relpower_tremor_3_7hz",
+      "value": 0.999231,
+      "unit": "ratio",
+      "task": "touch_nose",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "TouchNose"
+      }
+    },
+    {
+      "name": "gyro_power_high_7_12hz",
+      "value": -4.242292,
+      "unit": "log10 rad/s^2",
+      "task": "touch_nose",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "TouchNose"
+      }
+    },
+    {
+      "name": "gyro_relpower_high_7_12hz",
+      "value": 0.000383,
+      "unit": "ratio",
+      "task": "touch_nose",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "TouchNose"
+      }
+    },
+    {
+      "name": "gyro_peak_freq",
+      "value": 5.078125,
+      "unit": "Hz",
+      "task": "touch_nose",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "TouchNose"
+      }
+    },
+    {
+      "name": "gyro_peak_prominence",
+      "value": 13108.656079,
+      "unit": "1",
+      "task": "touch_nose",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "TouchNose"
+      }
+    },
+    {
+      "name": "gyro_spectral_entropy",
+      "value": 0.263791,
+      "unit": "ratio",
+      "task": "touch_nose",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "TouchNose"
+      }
+    },
+    {
+      "name": "gyro_jerk_rms",
+      "value": 12.10874,
+      "unit": "rad/s/s",
+      "task": "touch_nose",
+      "confidence": 0.951,
+      "quality_flags": [],
+      "metadata": {
+        "wrist": "left",
+        "pads_task": "TouchNose"
+      }
+    }
+  ],
+  "events": [
+    {
+      "t": "2026-12-01T16:34:39.136Z",
+      "kind": "task_start",
+      "task": "noise_floor",
+      "data": {}
+    },
+    {
+      "t": "2026-12-01T16:34:49.366Z",
+      "kind": "task_end",
+      "task": "noise_floor",
+      "data": {}
+    },
+    {
+      "t": "2026-12-01T16:34:50.376Z",
+      "kind": "task_start",
+      "task": "relaxed",
+      "data": {}
+    },
+    {
+      "t": "2026-12-01T16:35:10.856Z",
+      "kind": "task_end",
+      "task": "relaxed",
+      "data": {}
+    },
+    {
+      "t": "2026-12-01T16:35:11.876Z",
+      "kind": "task_start",
+      "task": "relaxed_task",
+      "data": {}
+    },
+    {
+      "t": "2026-12-01T16:35:32.346Z",
+      "kind": "task_end",
+      "task": "relaxed_task",
+      "data": {}
+    },
+    {
+      "t": "2026-12-01T16:35:33.366Z",
+      "kind": "task_start",
+      "task": "stretch_hold",
+      "data": {}
+    },
+    {
+      "t": "2026-12-01T16:35:43.606Z",
+      "kind": "task_end",
+      "task": "stretch_hold",
+      "data": {}
+    },
+    {
+      "t": "2026-12-01T16:35:44.616Z",
+      "kind": "task_start",
+      "task": "touch_nose",
+      "data": {}
+    },
+    {
+      "t": "2026-12-01T16:35:54.846Z",
+      "kind": "task_end",
+      "task": "touch_nose",
+      "data": {}
+    }
+  ]
+}

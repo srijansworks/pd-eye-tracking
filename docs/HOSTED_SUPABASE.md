@@ -102,8 +102,9 @@ cd eye-tracking && .venv/bin/eyetrack simulate --out recordings/hosted_test --fp
    select s.id, u.id, 'researcher' from public.studies s, auth.users u
    where s.name = 'Conrad PD pilot' and u.email = 'TEAMMATE@example.com';
    ```
-4. Wrist and gait devices: the owner makes one key per device with the step-7 query (change the device
-   name and `'eye'` to `'wrist'` or `'gait'`).
+4. Wrist and gait: `pdml.visit --upload` sends eye, wrist and gait from the one visit laptop, and an `'eye'` key is
+   refused for wrist/gait data. The owner runs `supabase/admin/add_visit_laptop_key.sql` (modality `'other'`)
+   and puts that key in the laptop's `eye-tracking/.env` instead.
 
 ## Switching back to the local Docker database
 ```bash

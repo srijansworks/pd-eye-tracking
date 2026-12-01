@@ -33,11 +33,23 @@ cd ../ml
 ```
 
 ## Practise without hardware
-- **Fake glasses camera:** `python -m eyetrack.nearir.fake_stream --fps 30 --size 400x296` serves synthetic IR
-  eye video exactly like the XIAO firmware; use `--camera http://127.0.0.1:8081/stream`.
+- **Whole-visit dry run (do this first, and after any code change):**
+  `cd ml && ../eye-tracking/.venv/bin/python -m pdml.dry_run` (~2.5 min; `--full` for all 11 wrist tasks).
+  Simulated OV2640 glasses video goes through the real tracker. Two fake M5StickS3 bands send real UDP packets,
+  with gravity, noise, 2% packet loss and a 5 Hz left tremor, through the guided protocol. A fake phone walk goes
+  through the gait pipeline. Then `pdml.visit` builds the report and prints PASS/FAIL checks. Batches are marked
+  `is_synthetic`. Add `--upload --participant SYN-101` to also test the hosted backend (needs the visit-laptop
+  key below).
+- **Fake wrist bands on their own:** `python -m pdml.fake_stick`, then run `pdml.wrist_protocol` in a second terminal.
+- **Fake glasses camera (practise the on-screen `eyetrack record` flow):**
+  `python -m eyetrack.nearir.fake_stream --fps 30 --size 400x296` serves synthetic IR eye video exactly like the
+  XIAO firmware; use `--camera http://127.0.0.1:8081/stream`. The fake eye doesn't follow the dots, so its numbers
+  mean nothing. It checks the window, keys and files.
 - **Simulated glasses recording:** `eyetrack simulate-glasses --out <visit>/eye --fps 30`.
-- Tests cover the rest: fake bands over UDP (`ml/tests/test_wrist_protocol.py`), a whole visit folder
-  (`ml/tests/test_visit.py`), the fake stream through the IR tracker (`eye-tracking/tests/test_camera_stream.py`).
+- **Upload key for visits:** an `eye` device key is refused for wrist and gait data. Run
+  `supabase/admin/add_visit_laptop_key.sql` once (modality `other`) and put that key in `eye-tracking/.env`.
+  `web/tests/api.test.ts` sends the real Python wrist and gait batches (`docs/examples/`) through the real ingest route.
+- **CI:** `.github/workflows/tests.yml` runs the eye, ML and web tests on every push.
 
 ## Eye: firmware/xiao_eye_cam
 Our own firmware rather than a generic camera server, because the tracker needs **fixed exposure and gain**
@@ -180,7 +192,8 @@ Don't replace it with homemade LEDs.
 3. Swap in the 75 mm OV2640, remove its IR-cut filter, add the IR kit (mentor present), focus at the eye distance,
    tune exposure/gain at `/control` until `pupil_found_fraction` > 0.9.
 4. Flash `firmware/m5stick_wrist`, run `pdml.wrist_protocol --quick`, then `pdml.wrist_model predict`.
-5. Record a full visit on a team member and run `pdml.visit`.
+5. Record a full visit on a team member and run `pdml.visit`. If the report says `WRIST RESULT NOT USED`, the
+   band's features are far outside PADS: check the strap, the task timing and the units before anything else.
 
 ## Still open
 - Firmware compiles cleanly (2026-11-30, `--warnings all`): `xiao_eye_cam` with esp32:esp32 4.0.0, board `XIAO_ESP32S3:PSRAM=opi`; `m5stick_wrist` with m5stack:esp32 3.3.7, board `m5stack_sticks3`, M5Unified 0.3.1. Neither has run on a device yet.

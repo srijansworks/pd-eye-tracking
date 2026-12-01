@@ -31,6 +31,8 @@ from .pads import GROUP_OF, aggregate, build_table
 from .wrist_batch import segments
 
 MODELS = Path(__file__).resolve().parents[1] / "models"
+Z_MAX = 5.0          # SDs from the PADS training mean before a feature counts as out of range (see predict)
+MAX_OUT_OF_RANGE = 0.05   # more than this fraction out of range: recording unlike PADS, don't use its probability
 CHOICE = {"single": ("random", "hgb", "results/pads_wrist_single.json", "wrist_hgb"),
           "both": ("both", "logreg", "results/pads_wrist.json", "wrist_logreg")}
 DISCLAIMER = ("Research prototype. Trained on PADS (Apple Watch); not calibrated for our band; not a diagnosis.")
@@ -86,9 +88,23 @@ def predict(rec_dir: Path, models_dir: Path = MODELS) -> dict:
     names = art["feature_names"]
     x = np.array([[feats.get(n, np.nan) for n in names]], float)
     coverage = float(np.isfinite(x).mean())
+    # A linear model extrapolates without limit: a feature far outside PADS (a bug, a loose band, a sensor
+    # PADS never saw) can push p to 1e-50. Clip to Z_MAX SD of the training people and say which ones.
+    # Trees (hgb) can't extrapolate, so the single-wrist model needs no clip.
+    out_of_range = []
+    sc = art["model"].named_steps.get("standardscaler")
+    if sc is not None:
+        z = (x[0] - sc.mean_) / sc.scale_
+        far = np.isfinite(z) & (np.abs(z) > Z_MAX)
+        out_of_range = [names[i] for i in np.flatnonzero(far)]
+        x[0, far] = sc.mean_[far] + np.sign(z[far]) * Z_MAX * sc.scale_[far]
+    # Clipping tames one or two wild features (9.6% of PADS people have any, median 3 of 310). Dozens out of
+    # range means the recording itself is unlike PADS (wrong task, loose band, bug): any probability is noise.
+    out_frac = len(out_of_range) / len(names)
     p = float(art["model"].predict_proba(x)[0, 1])
     return {"probability": p, "model": f"wrist_{mode}", "kind": art["kind"], "target": art["target"],
-            "feature_coverage": round(coverage, 3), "task_groups": groups,
+            "feature_coverage": round(coverage, 3), "task_groups": groups, "out_of_range_features": out_of_range,
+            "out_of_range_fraction": round(out_frac, 3), "usable": out_frac <= MAX_OUT_OF_RANGE,
             "missing_groups": sorted(set(GROUP_OF.values()) - set(groups)),
             "cv_auc_on_pads": (art.get("cv") or {}).get("auc"), "research_only": True, "disclaimer": DISCLAIMER}
 

@@ -14,6 +14,10 @@
   about 1 in 10 people's score crosses 0.5 versus their clean data. Treat the probability as uncertain, not as a cut-off.
 - **Our band:** recordings must follow `pdml.wrist_protocol` (the PADS tasks). A different sensor, strap and noise
   level mean the output probability is not calibrated for our device until we collect our own data.
+- **Out-of-range guard:** features more than 5 SD from the PADS training mean are clipped and listed
+  (`out_of_range_features`). If more than 5% are out of range, `usable` is false. The probability is then left
+  out of the combined score, because the recording is unlike anyone in PADS (9.6% of PADS people have any
+  feature past 5 SD; the median is 3 of 310). Only the `both` (logistic) model; trees can't extrapolate.
 - **Licence:** derived from PADS, so CC BY-NC-SA 4.0: non-commercial, share-alike, credit the paper and DOI.
   A product would need a model trained on our own consented data.
 - **Pickle files:** load only these files, which we wrote ourselves. They were saved with scikit-learn 1.9.1; after

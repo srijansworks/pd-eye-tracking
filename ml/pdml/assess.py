@@ -64,9 +64,10 @@ def main(argv=None):
     if a.wrist_rec:
         from .wrist_model import predict
         wrist_detail = predict(Path(a.wrist_rec))
-        wp = wrist_detail["probability"]
+        wp = wrist_detail["probability"] if wrist_detail["usable"] else None
         print(f"wrist model {wrist_detail['model']}: tasks {wrist_detail['task_groups']}, "
-              f"feature coverage {wrist_detail['feature_coverage']:.0%}")
+              f"feature coverage {wrist_detail['feature_coverage']:.0%}" +
+              ("" if wp is not None else f"; NOT USED, {wrist_detail['out_of_range_fraction']:.0%} of features outside PADS"))
     if a.pads_id:
         d = np.load(a.oof, allow_pickle=True)
         keep = (d["condition"] == "Parkinson's") | (d["condition"] == "Healthy")

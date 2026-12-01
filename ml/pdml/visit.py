@@ -10,7 +10,8 @@ Record each part into one visit folder (any part may be missing), then run this:
     python -m pdml.visit recordings/visit01 --participant P01 --upload
 
 Upload: every part goes into ONE session (created once, saved in session.json so re-running is a safe
-retry). Report: eye markers vs published values + the wrist model, fused (pdml.assess), plus gait
+retry). Needs a device key with modality 'other' (supabase/admin/add_visit_laptop_key.sql): an 'eye' key is
+refused for wrist and gait data. Report: eye markers vs published values + the wrist model, fused (pdml.assess), plus gait
 measurements as context. Written to report.json and report.txt in the visit folder.
 """
 
@@ -56,7 +57,7 @@ def report(parts: dict) -> dict:
     if parts["wrist_dir"] is not None:
         from .wrist_model import predict
         wrist = predict(parts["wrist_dir"])
-    res = assess(parts["eye_measurements"] or [], wrist["probability"] if wrist else None)
+    res = assess(parts["eye_measurements"] or [], wrist["probability"] if wrist and wrist["usable"] else None)
     res["wrist"] = wrist
     res["gait"] = parts["gait"]
     res["missing"] = parts["missing"]
@@ -70,6 +71,9 @@ def render_visit(res: dict) -> str:
         out.append(f"\nWrist model {w['model']} (PADS CV AUC {w['cv_auc_on_pads']:.2f}): tasks {', '.join(w['task_groups'])}; "
                    f"feature coverage {w['feature_coverage']:.0%}" +
                    (f"; not recorded: {', '.join(w['missing_groups'])}" if w["missing_groups"] else ""))
+        if not w["usable"]:
+            out.append(f"  WRIST RESULT NOT USED: {w['out_of_range_fraction']:.0%} of features are far outside the PADS "
+                       "training data (wrong task, loose band, or a bug). Check the recording and redo the wrist test.")
     if res.get("gait"):
         out.append("\nGait (context only, no gait model):")
         out += [f"  {m['name']:22s} {m['value']:.3g} {m['unit']}" for m in res["gait"]]

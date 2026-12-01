@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "session_id": "00000000-0000-4000-8000-000000000000",
+  "recording": {
+    "modality": "gait",
+    "started_at": "2023-11-14T22:13:20.000Z",
+    "ended_at": "2023-11-14T22:14:01.050Z",
+    "sample_rate_hz": 100.0,
+    "protocol": "gait_walk_v1",
+    "is_synthetic": true,
+    "clock": {
+      "source": "phone_utc",
+      "offset_ms": 0,
+      "sync_event": null
+    },
+    "device_info": {
+      "model": "phone accelerometer (CSV export)",
+      "placement": "phone in front trouser pocket"
+    },
+    "quality": {
+      "flags": [],
+      "effective_rate_hz": 100.0
+    }
+  },
+  "measurements": [
+    {
+      "name": "gait_cadence",
+      "value": 110.091743,
+      "unit": "1/min",
+      "task": "walk",
+      "confidence": 1.0,
+      "quality_flags": [],
+      "metadata": {}
+    },
+    {
+      "name": "step_time_mean",
+      "value": 0.546849,
+      "unit": "s",
+      "task": "walk",
+      "confidence": 1.0,
+      "quality_flags": [],
+      "metadata": {}
+    },
+    {
+      "name": "step_time_cv",
+      "value": 0.027913,
+      "unit": "ratio",
+      "task": "walk",
+      "confidence": 1.0,
+      "quality_flags": [],
+      "metadata": {}
+    },
+    {
+      "name": "step_regularity",
+      "value": 0.905145,
+      "unit": "ratio",
+      "task": "walk",
+      "confidence": 1.0,
+      "quality_flags": [],
+      "metadata": {}
+    },
+    {
+      "name": "stride_regularity",
+      "value": 0.904168,
+      "unit": "ratio",
+      "task": "walk",
+      "confidence": 1.0,
+      "quality_flags": [],
+      "metadata": {}
+    },
+    {
+      "name": "gait_symmetry_ratio",
+      "value": 1.00108,
+      "unit": "ratio",
+      "task": "walk",
+      "confidence": 1.0,
+      "quality_flags": [],
+      "metadata": {}
+    },
+    {
+      "name": "walk_duration",
+      "value": 41.05,
+      "unit": "s",
+      "task": "walk",
+      "confidence": 1.0,
+      "quality_flags": [],
+      "metadata": {}
+    },
+    {
+      "name": "step_count",
+      "value": 74.0,
+      "unit": "count",
+      "task": "walk",
+      "confidence": 1.0,
+      "quality_flags": [],
+      "metadata": {}
+    }
+  ],
+  "events": []
+}
