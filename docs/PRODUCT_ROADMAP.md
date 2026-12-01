@@ -28,6 +28,7 @@ Each sensor gets its own model; a **late-fusion** layer combines whichever senso
 | Backend (hosted Supabase + API + dashboard) | ✅ Live | Real upload from Srijan's laptop stored |
 | Fusion model | 🟡 Code done, untested on real paired data | No dataset has eye + wrist on the same people |
 | Real glasses hardware | ❌ Hardware team | Spec: `docs/GLASSES_CAMERA_SPEC.md` |
+| **Bought parts path (XIAO + OV2640 stream, M5StickS3 band, phone gait)** | 🟡 Software end to end on simulated data and fake devices; untested on hardware (2026-11-30) | `docs/SHEET1_HARDWARE.md`: XIAO + M5StickS3 firmware, guided PADS wrist protocol, saved wrist models (one wrist AUC 0.85, two 0.88), phone gait features, `pdml.visit` = one session + one report |
 | Real PD eye-movement data | ❌ None public | Needs author data requests or our own recordings |
 
 ## Wrist model on PADS (469 people, Apple Watch on both wrists)

@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 from . import calibration, features
+from .camera import parse_camera
 from .export import build_batch, write_outputs
 from .recording import Recording
 
@@ -90,14 +91,16 @@ def main(argv: list[str] | None = None) -> None:
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
 
-    c = sub.add_parser("check-camera"); c.add_argument("--camera", type=int, default=0)
+    c = sub.add_parser("check-camera"); c.add_argument("--camera", type=parse_camera, default=0,
+                                                     help="camera index, or a stream URL (ESP32 camera)")
     c.add_argument("--seconds", type=float, default=10); c.add_argument("--no-window", action="store_true")
     c.add_argument("--save", help="folder to save the tracked samples")
     c.add_argument("--camera-type", choices=["webcam", "ir"], default="webcam")
 
     r = sub.add_parser("record")
     r.add_argument("--out", required=True)
-    r.add_argument("--camera", type=int, default=0)
+    r.add_argument("--camera", type=parse_camera, default=0,
+                   help="camera index, or a stream URL (ESP32 camera)")
     r.add_argument("--screen-width-cm", type=float, required=True,
                    help="physical width of the visible screen area")
     r.add_argument("--distance-cm", type=float, default=55.0, help="eye-to-screen distance")

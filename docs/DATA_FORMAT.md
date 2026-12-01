@@ -66,7 +66,19 @@ Eye (implemented): `blink_rate`, `blink_duration_mean`, `fixation_bcea_68`, `fix
 `pupil_found_fraction`, `pupil_diameter_median`, `pupil_diameter_cv`, `plr_constriction_amplitude`, `plr_latency`, `plr_max_constriction_velocity`,
 `valid_frame_fraction`, `effective_fps`, `iris_diameter_px`, `calibration_rmse`, `calibration_rmse_x`, `calibration_rmse_y`, `calibration_scale_drift_max`.
 
-Wrist / gait: add your names here in a pull request **before** you start uploading, so the
+Wrist (implemented, `ml/pdml/wrist_batch.py`, M5StickS3 band). `<s>` is `acc` (accelerometer,
+gravity filtered out) or `gyro` (gyroscope). Each is a summary over one `task` (`rest`, `posture`, `action`, ...):
+`<s>_rms` (g or rad/s), `<s>_power_low_1_3hz`, `<s>_power_tremor_3_7hz`, `<s>_power_high_7_12hz` (log10 band power,
+unit `log10 g^2` or `log10 rad/s^2`), `<s>_relpower_low_1_3hz`, `<s>_relpower_tremor_3_7hz`, `<s>_relpower_high_7_12hz`
+(share of 1-12 Hz power, `ratio`), `<s>_peak_freq` (dominant 3-12 Hz frequency, `Hz`), `<s>_peak_prominence`
+(peak / median power, unit `1`), `<s>_spectral_entropy` (`ratio`), `<s>_jerk_rms` (g/s or rad/s/s).
+`metadata.wrist` says which wrist.
+
+Gait (implemented, `ml/pdml/gait.py`, phone in the front trouser pocket, task `walk`): `gait_cadence` (`1/min`),
+`step_time_mean` (`s`), `step_time_cv` (`ratio`), `step_regularity`, `stride_regularity`, `gait_symmetry_ratio`
+(`ratio`, autocorrelation method), `walk_duration` (`s`), `step_count` (`count`).
+
+New names: add them here in a pull request **before** you start uploading, so the
 dashboard and future models agree on meaning and units. Examples: `tremor_peak_frequency`,
 `tremor_power_4_6hz`, `finger_tap_rate`, `stride_time_cv`, `gait_speed_mean`, `turn_duration`.
 

@@ -95,3 +95,35 @@ describe("POST /api/v1/sessions + /api/v1/ingest (device flow)", () => {
     expect((await post(createSession, { participant_code: "NOPE" })).status).toBe(404);
   });
 });
+
+describe("visit laptop: eye + wrist + gait batches from the Python pipeline (pdml.visit --upload)", () => {
+  const load = (f: string) => JSON.parse(readFileSync(join(ROOT, "docs/examples", f), "utf8"));
+  const BATCHES = [EXAMPLE, load("wrist-batch.example.json"), load("gait-batch.example.json")];
+
+  it("zod accepts the real wrist and gait batches", () => {
+    for (const b of BATCHES.slice(1)) {
+      const r = MeasurementBatch.safeParse(b);
+      expect(r.success, JSON.stringify(!r.success && r.error.issues.slice(0, 3))).toBe(true);
+    }
+  });
+
+  it("an eye key is refused for wrist data; the 'other' key from add_visit_laptop_key.sql takes all three", async () => {
+    const { session_id } = await (await post(createSession, { participant_code: "SYN-001", protocol: "visit_v1" })).json();
+    const refused = await post(ingest, { ...BATCHES[1], session_id });
+    expect(refused.status).toBe(400);
+    expect((await refused.json()).error).toMatch(/cannot upload wrist/);
+
+    await db.exec("reset role");
+    const sql = readFileSync(join(ROOT, "supabase/admin/add_visit_laptop_key.sql"), "utf8")
+      .replaceAll("Conrad PD pilot", "API test study");
+    const res = await db.exec(sql);
+    const hub = (res.find((r) => r.fields.some((f) => f.name === "device_key"))!.rows[0] as any).device_key;
+    expect(hub).toMatch(/^dk_[0-9a-f]{64}$/);
+
+    for (const b of BATCHES) expect((await post(ingest, { ...b, session_id }, hub)).status).toBe(201);
+    const rows = (await db.query<any>(
+      "select modality::text m, count(*)::int n from measurements where session_id = $1 group by 1 order by 1", [session_id])).rows;
+    expect(rows).toEqual(BATCHES.map((b) => ({ m: b.recording.modality, n: b.measurements.length }))
+      .sort((a, b) => a.m.localeCompare(b.m)));
+  });
+});

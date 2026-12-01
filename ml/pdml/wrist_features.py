@@ -64,3 +64,39 @@ def wrist_features(acc: np.ndarray | None, gyro: np.ndarray | None, fs: float = 
     if gyro is not None:
         out.update(_features_one(gyro, fs, "gyro"))
     return out
+
+
+def _gravity_pass(acc, gyro, g, k, dt):
+    """One forward complementary-filter pass from starting direction g. -> (movement acc, final g)."""
+    out = np.empty_like(acc)
+    for t in range(acc.shape[-2]):
+        g = (1 - k) * g + k * acc[..., t, :]               # drift correction toward the measured direction
+        g /= np.linalg.norm(g, axis=-1, keepdims=True) + 1e-12
+        out[..., t, :] = acc[..., t, :] - g                # gravity is 1 g
+        # Carry the estimate to the next sample with this sample's rotation rate. A fixed world vector seen
+        # from the turning sensor rotates the other way: exact rotation (Rodrigues).
+        w = -gyro[..., t, :] * dt
+        th = np.linalg.norm(w, axis=-1, keepdims=True)
+        ax = w / np.maximum(th, 1e-12)
+        g = g * np.cos(th) + np.cross(ax, g) * np.sin(th) + ax * np.sum(ax * g, axis=-1, keepdims=True) * (1 - np.cos(th))
+    return out, g
+
+
+def remove_gravity(acc: np.ndarray, gyro: np.ndarray, fs: float = 100.0, tau_s: float = 0.5) -> np.ndarray:
+    """Raw accelerometer (includes gravity, in g) -> movement-only acceleration, like the Apple Watch
+    'user acceleration' that PADS (and so the wrist model) was trained on.
+
+    Complementary filter: the gravity direction is carried forward by the gyroscope (fast, but drifts) and
+    pulled toward the accelerometer's direction with time constant tau_s (slow, but drift-free). A plain
+    high-pass can't do this: when the wrist turns, gravity moves between axes at the speed of the movement
+    (1-3 Hz), right inside the feature bands. To avoid a start-up error (the wrist may be moving in the first
+    second), a backward pass first finds the gravity direction at the start, then the real forward pass runs.
+
+    acc, gyro: (..., T, 3); gyro in rad/s. Works on one recording or a stack of equal-length recordings."""
+    acc, gyro = np.asarray(acc, float), np.asarray(gyro, float)
+    dt, k = 1.0 / fs, (1.0 / fs) / tau_s
+    g = acc[..., : max(1, int(0.5 * fs)), :].mean(axis=-2)
+    g /= np.linalg.norm(g, axis=-1, keepdims=True) + 1e-12
+    _, g = _gravity_pass(acc, gyro, g, k, dt)                                   # settle on the end direction
+    _, g = _gravity_pass(acc[..., ::-1, :], -gyro[..., ::-1, :], g, k, dt)      # run back to the start
+    return _gravity_pass(acc, gyro, g, k, dt)[0]

@@ -1,0 +1,1599 @@
+{
+  "method": "fast",
+  "runs": [
+    {
+      "condition": "ov9281_plan_120fps",
+      "seed": 1,
+      "fps": 120,
+      "px_per_mm": 9.0,
+      "pupil_px": 35.9,
+      "seconds": 1675,
+      "pupil_found_fraction": 0.9791766083900916,
+      "metrics": {
+        "antisaccade_error_rate": {
+          "measured": 0.3157894736842105,
+          "truth": 0.4,
+          "confidence": 0.95,
+          "flags": []
+        },
+        "antisaccade_latency_median": {
+          "measured": 316.0497813644554,
+          "truth": 309.5306186082662,
+          "confidence": 0.95,
+          "flags": []
+        },
+        "saccade_latency_median": {
+          "measured": 202.7455227040207,
+          "truth": 199.4531383599239,
+          "confidence": 0.95,
+          "flags": []
+        },
+        "saccade_gain_median": {
+          "measured": 0.9502033209809841,
+          "truth": 0.95,
+          "confidence": 0.95,
+          "flags": []
+        },
+        "saccade_peak_velocity_median": {
+          "measured": 311.2443601426332,
+          "truth": 425.1193317422434,
+          "confidence": 0.456,
+          "flags": [
+            "undersampled"
+          ]
+        },
+        "pursuit_velocity_gain": {
+          "measured": 0.8496875552443063,
+          "truth": 0.85,
+          "confidence": 0.831,
+          "flags": []
+        },
+        "pupil_diameter_median": {
+          "measured": 4.002752092149523,
+          "truth": 3.9882233873225865,
+          "confidence": 0.979,
+          "flags": []
+        },
+        "plr_latency": {
+          "measured": 257.4455227558019,
+          "truth": 240.0,
+          "confidence": 1.0,
+          "flags": []
+        },
+        "plr_constriction_amplitude": {
+          "measured": 0.2783045898232154,
+          "truth": 0.30050293653259047,
+          "confidence": 0.979,
+          "flags": []
+        },
+        "blink_rate": {
+          "measured": 16.55531453362256,
+          "truth": 16.55531453362256,
+          "confidence": 1.0,
+          "flags": []
+        }
+      }
+    },
+    {
+      "condition": "ov9281_plan_120fps",
+      "seed": 2,
+      "fps": 120,
+      "px_per_mm": 9.0,
+      "pupil_px": 35.9,
+      "seconds": 1671,
+      "pupil_found_fraction": 0.9805863534773653,
+      "metrics": {
+        "antisaccade_error_rate": {
+          "measured": 0.35,
+          "truth": 0.35,
+          "confidence": 1.0,
+          "flags": []
+        },
+        "antisaccade_latency_median": {
+          "measured": 261.27404819851563,
+          "truth": 263.95750118925343,
+          "confidence": 1.0,
+          "flags": []
+        },
+        "saccade_latency_median": {
+          "measured": 193.9657281107543,
+          "truth": 191.81656919673534,
+          "confidence": 0.95,
+          "flags": []
+        },
+        "saccade_gain_median": {
+          "measured": 0.9503415258731038,
+          "truth": 0.95,
+          "confidence": 0.95,
+          "flags": []
+        },
+        "saccade_peak_velocity_median": {
+          "measured": 309.324026262696,
+          "truth": 425.1193317422434,
+          "confidence": 0.456,
+          "flags": [
+            "undersampled"
+          ]
+        },
+        "pursuit_velocity_gain": {
+          "measured": 0.8507004963662949,
+          "truth": 0.85,
+          "confidence": 0.817,
+          "flags": []
+        },
+        "pupil_diameter_median": {
+          "measured": 4.001479890611437,
+          "truth": 3.9901850460602324,
+          "confidence": 0.981,
+          "flags": []
+        },
+        "plr_latency": {
+          "measured": 258.42839504917947,
+          "truth": 240.0,
+          "confidence": 1.0,
+          "flags": []
+        },
+        "plr_constriction_amplitude": {
+          "measured": 0.2946608116064587,
+          "truth": 0.3003552029803033,
+          "confidence": 0.981,
+          "flags": []
+        },
+        "blink_rate": {
+          "measured": 15.14593741782803,
+          "truth": 15.14593741782803,
+          "confidence": 1.0,
+          "flags": []
+        }
+      }
+    },
+    {
+      "condition": "cif_400x296_20fps_24mm",
+      "seed": 1,
+      "fps": 20,
+      "px_per_mm": 3.89,
+      "pupil_px": 15.5,
+      "seconds": 267,
+      "pupil_found_fraction": 0.9841228526808954,
+      "metrics": {
+        "antisaccade_error_rate": {
+          "measured": 0.3684210526315789,
+          "truth": 0.4,
+          "confidence": 0.95,
+          "flags": []
+        },
+        "antisaccade_latency_median": {
+          "measured": 311.74765206014854,
+          "truth": 309.5306186082662,
+          "confidence": 0.158,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "saccade_latency_median": {
+          "measured": 179.17531085051763,
+          "truth": 199.4531383599239,
+          "confidence": 0.15,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "saccade_gain_median": {
+          "measured": 0.9359198211626374,
+          "truth": 0.95,
+          "confidence": 0.9,
+          "flags": []
+        },
+        "saccade_peak_velocity_median": {
+          "measured": 93.97725877579435,
+          "truth": 425.1193317422434,
+          "confidence": 0.072,
+          "flags": [
+            "undersampled"
+          ]
+        },
+        "pursuit_velocity_gain": {
+          "measured": 0.8587217278945819,
+          "truth": 0.85,
+          "confidence": 0.663,
+          "flags": []
+        },
+        "pupil_diameter_median": {
+          "measured": 4.11799590954036,
+          "truth": 3.9882233873225896,
+          "confidence": 0.984,
+          "flags": []
+        },
+        "plr_latency": {
+          "measured": 165.77885608913334,
+          "truth": 240.0,
+          "confidence": 0.05,
+          "flags": [
+            "low_temporal_resolution",
+            "small_pupil"
+          ]
+        },
+        "plr_constriction_amplitude": {
+          "measured": 0.060712986144837236,
+          "truth": 0.3005029365325902,
+          "confidence": 0.295,
+          "flags": [
+            "low_temporal_resolution",
+            "small_pupil"
+          ]
+        },
+        "blink_rate": {
+          "measured": 13.434001562093204,
+          "truth": 13.434001562093204,
+          "confidence": 1.0,
+          "flags": []
+        }
+      }
+    },
+    {
+      "condition": "cif_400x296_20fps_24mm",
+      "seed": 2,
+      "fps": 20,
+      "px_per_mm": 3.89,
+      "pupil_px": 15.5,
+      "seconds": 265,
+      "pupil_found_fraction": 0.9850157728706624,
+      "metrics": {
+        "antisaccade_error_rate": {
+          "measured": 0.3333333333333333,
+          "truth": 0.35,
+          "confidence": 0.9,
+          "flags": []
+        },
+        "antisaccade_latency_median": {
+          "measured": 235.7316939347669,
+          "truth": 263.95750118925343,
+          "confidence": 0.15,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "saccade_latency_median": {
+          "measured": 169.9098423394041,
+          "truth": 191.81656919673534,
+          "confidence": 0.167,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "saccade_gain_median": {
+          "measured": 0.9538800509172585,
+          "truth": 0.95,
+          "confidence": 1.0,
+          "flags": []
+        },
+        "saccade_peak_velocity_median": {
+          "measured": 94.82960128430966,
+          "truth": 425.1193317422434,
+          "confidence": 0.08,
+          "flags": [
+            "undersampled"
+          ]
+        },
+        "pursuit_velocity_gain": {
+          "measured": 0.8363251087903842,
+          "truth": 0.85,
+          "confidence": 0.64,
+          "flags": []
+        },
+        "pupil_diameter_median": {
+          "measured": 4.128354323647944,
+          "truth": 3.992147310230467,
+          "confidence": 0.985,
+          "flags": []
+        },
+        "plr_latency": {
+          "measured": 241.76172838252796,
+          "truth": 240.0,
+          "confidence": 0.05,
+          "flags": [
+            "low_temporal_resolution",
+            "small_pupil"
+          ]
+        },
+        "plr_constriction_amplitude": {
+          "measured": 0.22637757227188882,
+          "truth": 0.3002075690862229,
+          "confidence": 0.296,
+          "flags": [
+            "low_temporal_resolution",
+            "small_pupil"
+          ]
+        },
+        "blink_rate": {
+          "measured": 12.621614514856692,
+          "truth": 12.937154877728108,
+          "confidence": 1.0,
+          "flags": []
+        }
+      }
+    },
+    {
+      "condition": "cif_400x296_30fps_24mm",
+      "seed": 1,
+      "fps": 30,
+      "px_per_mm": 3.89,
+      "pupil_px": 15.5,
+      "seconds": 1679,
+      "pupil_found_fraction": 0.9781363872982821,
+      "metrics": {
+        "antisaccade_error_rate": {
+          "measured": 0.42105263157894735,
+          "truth": 0.4,
+          "confidence": 0.95,
+          "flags": []
+        },
+        "antisaccade_latency_median": {
+          "measured": 283.2333764453381,
+          "truth": 309.5306186082662,
+          "confidence": 0.238,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "saccade_latency_median": {
+          "measured": 185.93124362121216,
+          "truth": 199.4531383599239,
+          "confidence": 0.238,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "saccade_gain_median": {
+          "measured": 0.9422249135482168,
+          "truth": 0.95,
+          "confidence": 0.95,
+          "flags": []
+        },
+        "saccade_peak_velocity_median": {
+          "measured": 140.92106162060995,
+          "truth": 425.1193317422434,
+          "confidence": 0.114,
+          "flags": [
+            "undersampled"
+          ]
+        },
+        "pursuit_velocity_gain": {
+          "measured": 0.8295755341754197,
+          "truth": 0.85,
+          "confidence": 0.698,
+          "flags": []
+        },
+        "pupil_diameter_median": {
+          "measured": 4.115308322341741,
+          "truth": 3.9921473102304645,
+          "confidence": 0.978,
+          "flags": []
+        },
+        "plr_latency": {
+          "measured": 249.11218942247615,
+          "truth": 240.0,
+          "confidence": 0.075,
+          "flags": [
+            "low_temporal_resolution",
+            "small_pupil"
+          ]
+        },
+        "plr_constriction_amplitude": {
+          "measured": 0.1040464693827543,
+          "truth": 0.30020756908622315,
+          "confidence": 0.293,
+          "flags": [
+            "low_temporal_resolution",
+            "small_pupil"
+          ]
+        },
+        "blink_rate": {
+          "measured": 17.493925720236028,
+          "truth": 17.181534189517528,
+          "confidence": 1.0,
+          "flags": []
+        }
+      }
+    },
+    {
+      "condition": "cif_400x296_30fps_24mm",
+      "seed": 2,
+      "fps": 30,
+      "px_per_mm": 3.89,
+      "pupil_px": 15.5,
+      "seconds": 1678,
+      "pupil_found_fraction": 0.9831726555652937,
+      "metrics": {
+        "antisaccade_error_rate": {
+          "measured": 0.35,
+          "truth": 0.35,
+          "confidence": 1.0,
+          "flags": []
+        },
+        "antisaccade_latency_median": {
+          "measured": 261.27404819851563,
+          "truth": 263.95750118925343,
+          "confidence": 0.25,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "saccade_latency_median": {
+          "measured": 177.29906144408147,
+          "truth": 191.81656919673534,
+          "confidence": 0.213,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "saccade_gain_median": {
+          "measured": 0.9496229396412887,
+          "truth": 0.95,
+          "confidence": 0.85,
+          "flags": []
+        },
+        "saccade_peak_velocity_median": {
+          "measured": 140.26185139786514,
+          "truth": 425.1193317422434,
+          "confidence": 0.102,
+          "flags": [
+            "undersampled"
+          ]
+        },
+        "pursuit_velocity_gain": {
+          "measured": 0.8511347164834078,
+          "truth": 0.85,
+          "confidence": 0.649,
+          "flags": []
+        },
+        "pupil_diameter_median": {
+          "measured": 4.128559494216663,
+          "truth": 3.992147310230467,
+          "confidence": 0.983,
+          "flags": []
+        },
+        "plr_latency": {
+          "measured": 8.428395049179471,
+          "truth": 240.0,
+          "confidence": 0.075,
+          "flags": [
+            "low_temporal_resolution",
+            "small_pupil"
+          ]
+        },
+        "plr_constriction_amplitude": {
+          "measured": 0.17268357237366852,
+          "truth": 0.3002075690862229,
+          "confidence": 0.295,
+          "flags": [
+            "low_temporal_resolution",
+            "small_pupil"
+          ]
+        },
+        "blink_rate": {
+          "measured": 12.622720897615709,
+          "truth": 12.622720897615709,
+          "confidence": 1.0,
+          "flags": []
+        }
+      }
+    },
+    {
+      "condition": "cif_400x296_45fps_24mm",
+      "seed": 1,
+      "fps": 45,
+      "px_per_mm": 3.89,
+      "pupil_px": 15.5,
+      "seconds": 1598,
+      "pupil_found_fraction": 0.984266543267006,
+      "metrics": {
+        "antisaccade_error_rate": {
+          "measured": 0.35,
+          "truth": 0.4,
+          "confidence": 1.0,
+          "flags": []
+        },
+        "antisaccade_latency_median": {
+          "measured": 305.455598667578,
+          "truth": 309.5306186082662,
+          "confidence": 0.375,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "saccade_latency_median": {
+          "measured": 197.27176566365756,
+          "truth": 199.4531383599239,
+          "confidence": 0.319,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "saccade_gain_median": {
+          "measured": 0.9328063033029238,
+          "truth": 0.95,
+          "confidence": 0.85,
+          "flags": []
+        },
+        "saccade_peak_velocity_median": {
+          "measured": 205.58164749124361,
+          "truth": 425.1193317422434,
+          "confidence": 0.153,
+          "flags": [
+            "undersampled"
+          ]
+        },
+        "pursuit_velocity_gain": {
+          "measured": 0.8033491536282433,
+          "truth": 0.85,
+          "confidence": 0.708,
+          "flags": []
+        },
+        "pupil_diameter_median": {
+          "measured": 4.119632611122645,
+          "truth": 3.989531086567699,
+          "confidence": 0.984,
+          "flags": []
+        },
+        "plr_latency": {
+          "measured": 238.0010783113562,
+          "truth": 240.0,
+          "confidence": 0.113,
+          "flags": [
+            "low_temporal_resolution",
+            "small_pupil"
+          ]
+        },
+        "plr_constriction_amplitude": {
+          "measured": 0.20301236966777664,
+          "truth": 0.30040443687066753,
+          "confidence": 0.295,
+          "flags": [
+            "low_temporal_resolution",
+            "small_pupil"
+          ]
+        },
+        "blink_rate": {
+          "measured": 13.432835820895523,
+          "truth": 13.432835820895523,
+          "confidence": 1.0,
+          "flags": []
+        }
+      }
+    },
+    {
+      "condition": "cif_400x296_45fps_24mm",
+      "seed": 2,
+      "fps": 45,
+      "px_per_mm": 3.89,
+      "pupil_px": 15.5,
+      "seconds": 1598,
+      "pupil_found_fraction": 0.9803692451507362,
+      "metrics": {
+        "antisaccade_error_rate": {
+          "measured": 0.3684210526315789,
+          "truth": 0.35,
+          "confidence": 0.95,
+          "flags": []
+        },
+        "antisaccade_latency_median": {
+          "measured": 276.18398778514575,
+          "truth": 263.95750118925343,
+          "confidence": 0.356,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "saccade_latency_median": {
+          "measured": 180.30872972168766,
+          "truth": 191.81656919673534,
+          "confidence": 0.356,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "saccade_gain_median": {
+          "measured": 0.9434000355182739,
+          "truth": 0.95,
+          "confidence": 0.95,
+          "flags": []
+        },
+        "saccade_peak_velocity_median": {
+          "measured": 204.93638548502244,
+          "truth": 425.1193317422434,
+          "confidence": 0.171,
+          "flags": [
+            "undersampled"
+          ]
+        },
+        "pursuit_velocity_gain": {
+          "measured": 0.8087795349237249,
+          "truth": 0.85,
+          "confidence": 0.701,
+          "flags": []
+        },
+        "pupil_diameter_median": {
+          "measured": 4.136705452968977,
+          "truth": 3.9895310865677,
+          "confidence": 0.98,
+          "flags": []
+        },
+        "plr_latency": {
+          "measured": 263.98395060473945,
+          "truth": 240.0,
+          "confidence": 0.113,
+          "flags": [
+            "low_temporal_resolution",
+            "small_pupil"
+          ]
+        },
+        "plr_constriction_amplitude": {
+          "measured": 0.1844537537070145,
+          "truth": 0.3004044368706675,
+          "confidence": 0.294,
+          "flags": [
+            "low_temporal_resolution",
+            "small_pupil"
+          ]
+        },
+        "blink_rate": {
+          "measured": 17.038681780998015,
+          "truth": 15.77655720462779,
+          "confidence": 1.0,
+          "flags": []
+        }
+      }
+    },
+    {
+      "condition": "cif_400x296_30fps_16mm",
+      "seed": 1,
+      "fps": 30,
+      "px_per_mm": 5.83,
+      "pupil_px": 23.3,
+      "seconds": 3929,
+      "pupil_found_fraction": 0.9816068020128406,
+      "metrics": {
+        "antisaccade_error_rate": {
+          "measured": 0.42105263157894735,
+          "truth": 0.4,
+          "confidence": 0.95,
+          "flags": []
+        },
+        "antisaccade_latency_median": {
+          "measured": 301.62240573652355,
+          "truth": 309.5306186082662,
+          "confidence": 0.238,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "saccade_latency_median": {
+          "measured": 189.3445983949391,
+          "truth": 199.4531383599239,
+          "confidence": 0.25,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "saccade_gain_median": {
+          "measured": 0.9475799564987584,
+          "truth": 0.95,
+          "confidence": 1.0,
+          "flags": []
+        },
+        "saccade_peak_velocity_median": {
+          "measured": 141.38442502224217,
+          "truth": 425.1193317422434,
+          "confidence": 0.12,
+          "flags": [
+            "undersampled"
+          ]
+        },
+        "pursuit_velocity_gain": {
+          "measured": 0.8369962120590674,
+          "truth": 0.85,
+          "confidence": 0.707,
+          "flags": []
+        },
+        "pupil_diameter_median": {
+          "measured": 4.058573097252439,
+          "truth": 3.9921473102304645,
+          "confidence": 0.982,
+          "flags": []
+        },
+        "plr_latency": {
+          "measured": 215.7788560891447,
+          "truth": 240.0,
+          "confidence": 0.25,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "plr_constriction_amplitude": {
+          "measured": 0.23210413005164984,
+          "truth": 0.30020756908622315,
+          "confidence": 0.982,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "blink_rate": {
+          "measured": 16.869142658799028,
+          "truth": 17.181534189517528,
+          "confidence": 1.0,
+          "flags": []
+        }
+      }
+    },
+    {
+      "condition": "cif_400x296_30fps_16mm",
+      "seed": 2,
+      "fps": 30,
+      "px_per_mm": 5.83,
+      "pupil_px": 23.3,
+      "seconds": 3927,
+      "pupil_found_fraction": 0.9877300613496932,
+      "metrics": {
+        "antisaccade_error_rate": {
+          "measured": 0.35,
+          "truth": 0.35,
+          "confidence": 1.0,
+          "flags": []
+        },
+        "antisaccade_latency_median": {
+          "measured": 261.27404819851563,
+          "truth": 263.95750118925343,
+          "confidence": 0.25,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "saccade_latency_median": {
+          "measured": 177.29906144408147,
+          "truth": 191.81656919673534,
+          "confidence": 0.213,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "saccade_gain_median": {
+          "measured": 0.9485962222744575,
+          "truth": 0.95,
+          "confidence": 0.85,
+          "flags": []
+        },
+        "saccade_peak_velocity_median": {
+          "measured": 143.0161838084954,
+          "truth": 425.1193317422434,
+          "confidence": 0.102,
+          "flags": [
+            "undersampled"
+          ]
+        },
+        "pursuit_velocity_gain": {
+          "measured": 0.8407862082974397,
+          "truth": 0.85,
+          "confidence": 0.658,
+          "flags": []
+        },
+        "pupil_diameter_median": {
+          "measured": 4.071474301147704,
+          "truth": 3.992147310230467,
+          "confidence": 0.988,
+          "flags": []
+        },
+        "plr_latency": {
+          "measured": 241.76172838252796,
+          "truth": 240.0,
+          "confidence": 0.25,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "plr_constriction_amplitude": {
+          "measured": 0.25564644690476024,
+          "truth": 0.3002075690862229,
+          "confidence": 0.988,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "blink_rate": {
+          "measured": 12.622720897615709,
+          "truth": 12.622720897615709,
+          "confidence": 1.0,
+          "flags": []
+        }
+      }
+    },
+    {
+      "condition": "vga_640x480_20fps_24mm",
+      "seed": 1,
+      "fps": 20,
+      "px_per_mm": 6.22,
+      "pupil_px": 24.8,
+      "seconds": 159,
+      "pupil_found_fraction": 0.986985944820406,
+      "metrics": {
+        "antisaccade_error_rate": {
+          "measured": 0.3888888888888889,
+          "truth": 0.4,
+          "confidence": 0.9,
+          "flags": []
+        },
+        "antisaccade_latency_median": {
+          "measured": 272.3123129038356,
+          "truth": 309.5306186082662,
+          "confidence": 0.15,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "saccade_latency_median": {
+          "measured": 167.58851852649315,
+          "truth": 199.4531383599239,
+          "confidence": 0.15,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "saccade_gain_median": {
+          "measured": 0.9421015106168913,
+          "truth": 0.95,
+          "confidence": 0.9,
+          "flags": []
+        },
+        "saccade_peak_velocity_median": {
+          "measured": 94.36304557753759,
+          "truth": 425.1193317422434,
+          "confidence": 0.072,
+          "flags": [
+            "undersampled"
+          ]
+        },
+        "pursuit_velocity_gain": {
+          "measured": 0.8461119123478752,
+          "truth": 0.85,
+          "confidence": 0.68,
+          "flags": []
+        },
+        "pupil_diameter_median": {
+          "measured": 4.023939376749431,
+          "truth": 3.9882233873225896,
+          "confidence": 0.987,
+          "flags": []
+        },
+        "plr_latency": {
+          "measured": 265.7788560891561,
+          "truth": 240.0,
+          "confidence": 0.167,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "plr_constriction_amplitude": {
+          "measured": 0.255664994556563,
+          "truth": 0.3005029365325902,
+          "confidence": 0.987,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "blink_rate": {
+          "measured": 11.559489716219733,
+          "truth": 13.434001562093204,
+          "confidence": 1.0,
+          "flags": []
+        }
+      }
+    },
+    {
+      "condition": "vga_640x480_20fps_24mm",
+      "seed": 2,
+      "fps": 20,
+      "px_per_mm": 6.22,
+      "pupil_px": 24.8,
+      "seconds": 156,
+      "pupil_found_fraction": 0.9879074658254469,
+      "metrics": {
+        "antisaccade_error_rate": {
+          "measured": 0.3684210526315789,
+          "truth": 0.35,
+          "confidence": 0.95,
+          "flags": []
+        },
+        "antisaccade_latency_median": {
+          "measured": 228.8211871760808,
+          "truth": 263.95750118925343,
+          "confidence": 0.158,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "saccade_latency_median": {
+          "measured": 157.81956064188662,
+          "truth": 191.81656919673534,
+          "confidence": 0.167,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "saccade_gain_median": {
+          "measured": 0.9436895850243945,
+          "truth": 0.95,
+          "confidence": 1.0,
+          "flags": []
+        },
+        "saccade_peak_velocity_median": {
+          "measured": 94.68130308210473,
+          "truth": 425.1193317422434,
+          "confidence": 0.08,
+          "flags": [
+            "undersampled"
+          ]
+        },
+        "pursuit_velocity_gain": {
+          "measured": 0.8558290388351621,
+          "truth": 0.85,
+          "confidence": 0.663,
+          "flags": []
+        },
+        "pupil_diameter_median": {
+          "measured": 4.029895857532237,
+          "truth": 3.9921473102304668,
+          "confidence": 0.988,
+          "flags": []
+        },
+        "plr_latency": {
+          "measured": 241.76172838252796,
+          "truth": 240.0,
+          "confidence": 0.167,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "plr_constriction_amplitude": {
+          "measured": 0.2741637893146961,
+          "truth": 0.300207569086223,
+          "confidence": 0.988,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "blink_rate": {
+          "measured": 10.097291611885353,
+          "truth": 12.937154877728108,
+          "confidence": 1.0,
+          "flags": []
+        }
+      }
+    },
+    {
+      "condition": "vga_640x480_30fps_24mm",
+      "seed": 1,
+      "fps": 30,
+      "px_per_mm": 6.22,
+      "pupil_px": 24.8,
+      "seconds": 265,
+      "pupil_found_fraction": 0.982821447162936,
+      "metrics": {
+        "antisaccade_error_rate": {
+          "measured": 0.42105263157894735,
+          "truth": 0.4,
+          "confidence": 0.95,
+          "flags": []
+        },
+        "antisaccade_latency_median": {
+          "measured": 283.2333764453381,
+          "truth": 309.5306186082662,
+          "confidence": 0.238,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "saccade_latency_median": {
+          "measured": 177.36737333123642,
+          "truth": 199.4531383599239,
+          "confidence": 0.25,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "saccade_gain_median": {
+          "measured": 0.9477521056330888,
+          "truth": 0.95,
+          "confidence": 1.0,
+          "flags": []
+        },
+        "saccade_peak_velocity_median": {
+          "measured": 141.11561943755754,
+          "truth": 425.1193317422434,
+          "confidence": 0.12,
+          "flags": [
+            "undersampled"
+          ]
+        },
+        "pursuit_velocity_gain": {
+          "measured": 0.8364888451488901,
+          "truth": 0.85,
+          "confidence": 0.716,
+          "flags": []
+        },
+        "pupil_diameter_median": {
+          "measured": 4.026604937562235,
+          "truth": 3.9921473102304645,
+          "confidence": 0.983,
+          "flags": []
+        },
+        "plr_latency": {
+          "measured": 249.11218942247615,
+          "truth": 240.0,
+          "confidence": 0.25,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "plr_constriction_amplitude": {
+          "measured": 0.2561939637376782,
+          "truth": 0.30020756908622315,
+          "confidence": 0.983,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "blink_rate": {
+          "measured": 16.556751128080528,
+          "truth": 17.181534189517528,
+          "confidence": 1.0,
+          "flags": []
+        }
+      }
+    },
+    {
+      "condition": "vga_640x480_30fps_24mm",
+      "seed": 2,
+      "fps": 30,
+      "px_per_mm": 6.22,
+      "pupil_px": 24.8,
+      "seconds": 263,
+      "pupil_found_fraction": 0.9866783523225241,
+      "metrics": {
+        "antisaccade_error_rate": {
+          "measured": 0.35,
+          "truth": 0.35,
+          "confidence": 1.0,
+          "flags": []
+        },
+        "antisaccade_latency_median": {
+          "measured": 251.72294249523475,
+          "truth": 263.95750118925343,
+          "confidence": 0.25,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "saccade_latency_median": {
+          "measured": 172.93762210258024,
+          "truth": 191.81656919673534,
+          "confidence": 0.213,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "saccade_gain_median": {
+          "measured": 0.9526940863458006,
+          "truth": 0.95,
+          "confidence": 0.85,
+          "flags": []
+        },
+        "saccade_peak_velocity_median": {
+          "measured": 141.7367918514517,
+          "truth": 425.1193317422434,
+          "confidence": 0.102,
+          "flags": [
+            "undersampled"
+          ]
+        },
+        "pursuit_velocity_gain": {
+          "measured": 0.8431789790883967,
+          "truth": 0.85,
+          "confidence": 0.66,
+          "flags": []
+        },
+        "pupil_diameter_median": {
+          "measured": 4.0446699484476705,
+          "truth": 3.9921473102304668,
+          "confidence": 0.987,
+          "flags": []
+        },
+        "plr_latency": {
+          "measured": 241.76172838252796,
+          "truth": 240.0,
+          "confidence": 0.25,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "plr_constriction_amplitude": {
+          "measured": 0.26864373103699946,
+          "truth": 0.300207569086223,
+          "confidence": 0.987,
+          "flags": [
+            "low_temporal_resolution"
+          ]
+        },
+        "blink_rate": {
+          "measured": 12.622720897615709,
+          "truth": 12.622720897615709,
+          "confidence": 1.0,
+          "flags": []
+        }
+      }
+    }
+  ],
+  "summary": {
+    "ov9281_plan_120fps": {
+      "pupil_px": 35.9,
+      "px_per_mm": 9.0,
+      "fps": 120,
+      "pupil_found_fraction": 0.9798814809337284,
+      "antisaccade_error_rate": {
+        "mean_error": -0.04210526315789476,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "antisaccade_latency_median": {
+        "mean_error": 1.9178548827256918,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "saccade_latency_median": {
+        "mean_error": 2.7207716290578645,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "saccade_gain_median": {
+        "mean_error": 0.0002724234270440329,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "saccade_peak_velocity_median": {
+        "mean_error": -0.27012448026994257,
+        "error_kind": "relative",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "pursuit_velocity_gain": {
+        "mean_error": 0.00019402580530059055,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "pupil_diameter_median": {
+        "mean_error": 0.003236779148016883,
+        "error_kind": "relative",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "plr_latency": {
+        "mean_error": 17.936958902490687,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "plr_constriction_amplitude": {
+        "mean_error": -0.013946369041609868,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "blink_rate": {
+        "mean_error": 0.0,
+        "error_kind": "relative",
+        "n_ok": 2,
+        "n_runs": 2
+      }
+    },
+    "cif_400x296_20fps_24mm": {
+      "pupil_px": 15.5,
+      "px_per_mm": 3.89,
+      "fps": 20,
+      "pupil_found_fraction": 0.9845693127757789,
+      "antisaccade_error_rate": {
+        "mean_error": -0.02412280701754388,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "antisaccade_latency_median": {
+        "mean_error": -13.004386901302098,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "saccade_latency_median": {
+        "mean_error": -21.092277183368765,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "saccade_gain_median": {
+        "mean_error": -0.005100063960052026,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "saccade_peak_velocity_median": {
+        "mean_error": -0.7779366333608881,
+        "error_kind": "relative",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "pursuit_velocity_gain": {
+        "mean_error": -0.0024765816575169075,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "pupil_diameter_median": {
+        "mean_error": 0.03332883223105476,
+        "error_kind": "relative",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "plr_latency": {
+        "mean_error": -36.22970776416935,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "plr_constriction_amplitude": {
+        "mean_error": -0.15680997360104354,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "blink_rate": {
+        "mean_error": -0.012195121951219495,
+        "error_kind": "relative",
+        "n_ok": 2,
+        "n_runs": 2
+      }
+    },
+    "cif_400x296_30fps_24mm": {
+      "pupil_px": 15.5,
+      "px_per_mm": 3.89,
+      "fps": 30,
+      "pupil_found_fraction": 0.9806545214317879,
+      "antisaccade_error_rate": {
+        "mean_error": 0.010526315789473661,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "antisaccade_latency_median": {
+        "mean_error": -14.49034757683296,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "saccade_latency_median": {
+        "mean_error": -14.01970124568281,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "saccade_gain_median": {
+        "mean_error": -0.0040760734052471825,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "saccade_peak_velocity_median": {
+        "mean_error": -0.6692894300217793,
+        "error_kind": "relative",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "pursuit_velocity_gain": {
+        "mean_error": -0.009644874670586223,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "pupil_diameter_median": {
+        "mean_error": 0.032510473177214366,
+        "error_kind": "relative",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "plr_latency": {
+        "mean_error": -111.22970776417219,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "plr_constriction_amplitude": {
+        "mean_error": -0.16184254820801164,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "blink_rate": {
+        "mean_error": 0.00909090909090908,
+        "error_kind": "relative",
+        "n_ok": 2,
+        "n_runs": 2
+      }
+    },
+    "cif_400x296_45fps_24mm": {
+      "pupil_px": 15.5,
+      "px_per_mm": 3.89,
+      "fps": 45,
+      "pupil_found_fraction": 0.9823178942088711,
+      "antisaccade_error_rate": {
+        "mean_error": -0.015789473684210548,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "antisaccade_latency_median": {
+        "mean_error": 4.075733327602052,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "saccade_latency_median": {
+        "mean_error": -6.84460608565702,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "saccade_gain_median": {
+        "mean_error": -0.011896830589401108,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "saccade_peak_velocity_median": {
+        "mean_error": -0.5171731766538794,
+        "error_kind": "relative",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "pursuit_velocity_gain": {
+        "mean_error": -0.043935655724015865,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "pupil_diameter_median": {
+        "mean_error": 0.03475043619659708,
+        "error_kind": "relative",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "plr_latency": {
+        "mean_error": 10.992514458047822,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "plr_constriction_amplitude": {
+        "mean_error": -0.10667137518327194,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "blink_rate": {
+        "mean_error": 0.040000000000000036,
+        "error_kind": "relative",
+        "n_ok": 2,
+        "n_runs": 2
+      }
+    },
+    "cif_400x296_30fps_16mm": {
+      "pupil_px": 23.3,
+      "px_per_mm": 5.83,
+      "fps": 30,
+      "pupil_found_fraction": 0.9846684316812668,
+      "antisaccade_error_rate": {
+        "mean_error": 0.010526315789473661,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "antisaccade_latency_median": {
+        "mean_error": -5.295832931240227,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "saccade_latency_median": {
+        "mean_error": -12.313023858819335,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "saccade_gain_median": {
+        "mean_error": -0.0019119106133920205,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "saccade_peak_velocity_median": {
+        "mean_error": -0.665504968140129,
+        "error_kind": "relative",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "pursuit_velocity_gain": {
+        "mean_error": -0.011108789821746456,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "pupil_diameter_median": {
+        "mean_error": 0.018254934827392093,
+        "error_kind": "relative",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "plr_latency": {
+        "mean_error": -11.229707764163663,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "plr_constriction_amplitude": {
+        "mean_error": -0.056332280608017996,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "blink_rate": {
+        "mean_error": -0.00909090909090908,
+        "error_kind": "relative",
+        "n_ok": 2,
+        "n_runs": 2
+      }
+    },
+    "vga_640x480_20fps_24mm": {
+      "pupil_px": 24.8,
+      "px_per_mm": 6.22,
+      "fps": 20,
+      "pupil_found_fraction": 0.9874467053229264,
+      "antisaccade_error_rate": {
+        "mean_error": 0.003654970760233911,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "antisaccade_latency_median": {
+        "mean_error": -36.17730985880161,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "saccade_latency_median": {
+        "mean_error": -32.93081419413974,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "saccade_gain_median": {
+        "mean_error": -0.007104452179357068,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "saccade_peak_velocity_median": {
+        "mean_error": -0.7776573134360979,
+        "error_kind": "relative",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "pursuit_velocity_gain": {
+        "mean_error": 0.0009704755915186936,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "pupil_diameter_median": {
+        "mean_error": 0.009205531656551084,
+        "error_kind": "relative",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "plr_latency": {
+        "mean_error": 13.770292235842021,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "plr_constriction_amplitude": {
+        "mean_error": -0.03544086087377704,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "blink_rate": {
+        "mean_error": -0.17952353942144073,
+        "error_kind": "relative",
+        "n_ok": 2,
+        "n_runs": 2
+      }
+    },
+    "vga_640x480_30fps_24mm": {
+      "pupil_px": 24.8,
+      "px_per_mm": 6.22,
+      "fps": 30,
+      "pupil_found_fraction": 0.98474989974273,
+      "antisaccade_error_rate": {
+        "mean_error": 0.010526315789473661,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "antisaccade_latency_median": {
+        "mean_error": -19.2659004284734,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "saccade_latency_median": {
+        "mean_error": -20.4823560614213,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "saccade_gain_median": {
+        "mean_error": 0.00022309598944469933,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "saccade_peak_velocity_median": {
+        "mean_error": -0.6673258657400845,
+        "error_kind": "relative",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "pursuit_velocity_gain": {
+        "mean_error": -0.01016608788135659,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "pupil_diameter_median": {
+        "mean_error": 0.010893919836834957,
+        "error_kind": "relative",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "plr_latency": {
+        "mean_error": 5.436958902502056,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "plr_constriction_amplitude": {
+        "mean_error": -0.037788721698884226,
+        "error_kind": "absolute",
+        "n_ok": 2,
+        "n_runs": 2
+      },
+      "blink_rate": {
+        "mean_error": -0.01818181818181816,
+        "error_kind": "relative",
+        "n_ok": 2,
+        "n_runs": 2
+      }
+    }
+  }
+}

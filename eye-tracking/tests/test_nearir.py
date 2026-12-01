@@ -76,3 +76,53 @@ def test_wrong_size_memory_recovers():
     det.recent_major = [20.0] * 15                    # poisoned memory (true pupil ~54 px)
     oks = [det.detect(render(cam, EyeState(0, 0, 6.0), rng)[0]).ok for _ in range(6)]
     assert any(oks[:4]) and all(oks[4:])
+
+
+def test_nn_cache_from_own_camera_size(tmp_path):
+    """Own-camera videos (e.g. OV2640 at 400x296, not LPW's 640x480) land in the 160x120 cache
+    with labels scaled per axis, and split by person folder."""
+    import cv2
+    import json
+    from eyetrack.nearir.label import save_labels
+    from eyetrack.nearir.nn_data import build
+
+    W, H = 400, 296
+    for person in ("p1", "p2", "p3"):
+        d = tmp_path / "own" / person
+        d.mkdir(parents=True)
+        w = cv2.VideoWriter(str(d / "eye.avi"), cv2.VideoWriter_fourcc(*"MJPG"), 30, (W, H))
+        labs = []
+        for i in range(8):
+            img = np.full((H, W, 3), 180, np.uint8)
+            cx, cy = 100 + 20 * i, 80 + 10 * i
+            cv2.circle(img, (cx, cy), 12, (20, 20, 20), -1)
+            w.write(img)
+            labs.append((cx, cy) if i != 3 else (0, 0))   # frame 3 = "blink", must be skipped
+        w.release()
+        save_labels(d / "eye.txt", np.array(labs, float))
+
+    summary = build(str(tmp_path / "own"), str(tmp_path / "cache"), train_step=1, eval_step=1,
+                    test_people=["p3"], val_people=["p2"])
+    assert summary["train"] == {"frames": 7, "people": ["p1"]}
+    assert summary["test"]["people"] == ["p3"]
+    X, y = np.load(tmp_path / "cache" / "train_X.npy"), np.load(tmp_path / "cache" / "train_y.npy")
+    assert X.shape[1:] == (120, 160)
+    assert np.allclose(y[0], (100 * 160 / W, 80 * 120 / H), atol=1e-3)
+    assert json.loads((tmp_path / "cache" / "split.json").read_text())["val"]["people"] == ["p2"]
+
+
+def test_ir_blinks_counted_from_confidence_dips_at_low_fps():
+    """30 fps glasses camera: a 150 ms blink often never hides the pupil completely (pupil still 'found'),
+    but the detector's confidence dips. Those dips must count as blinks (simulated OV2640 undercounted 28-59%)."""
+    from eyetrack import events as ev
+    fps, n = 30, 600
+    t = np.arange(n) / fps
+    conf = np.full(n, 0.97) + np.random.default_rng(0).normal(0, 0.01, n)
+    blink_score = np.zeros(n)
+    for b in (60, 200, 340, 480):              # four blinks: two frames of partial lid cover, pupil never lost
+        conf[b:b + 2] = (0.55, 0.45)
+    rec = {"ear": np.full(n, np.nan), "pupil_conf": conf}
+    closed = ev.closed_eye_mask(blink_score, ev.openness(rec), np.ones(n))
+    assert len(ev.detect_blinks(t, closed)) == 4
+    rec_webcam = {"ear": np.full(n, 0.3), "pupil_conf": conf}
+    assert ev.openness(rec_webcam) is rec_webcam["ear"]     # webcam path unchanged

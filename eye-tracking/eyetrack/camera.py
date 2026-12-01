@@ -29,10 +29,19 @@ class Frame:
     image: np.ndarray   # BGR
 
 
+def parse_camera(value: str) -> int | str:
+    """CLI --camera: '1' -> camera index 1; anything else (a URL) is passed to OpenCV as-is."""
+    return int(value) if value.strip().isdigit() else value.strip()
+
+
 class Camera:
-    def __init__(self, index: int = 0, width: int = 1280, height: int = 720, fps: int = 60,
+    def __init__(self, index: int | str = 0, width: int = 1280, height: int = 720, fps: int = 60,
                  fourcc: str | None = None, manual_exposure: bool = False):
-        backend = cv2.CAP_AVFOUNDATION if platform.system() == "Darwin" else cv2.CAP_ANY
+        # index: a local camera number, or a network stream URL (e.g. an ESP32 camera's
+        # http://<ip>:<port>/stream MJPEG feed). A stream ignores the size/fps/exposure
+        # requests below: set those in the camera's firmware instead.
+        local = isinstance(index, int)
+        backend = cv2.CAP_AVFOUNDATION if local and platform.system() == "Darwin" else cv2.CAP_ANY
         self.cap = cv2.VideoCapture(index, backend)
         if not self.cap.isOpened():
             raise RuntimeError(

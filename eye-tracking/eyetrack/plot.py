@@ -19,7 +19,7 @@ def plot_recording(rec: Recording, out_png: str | Path, stim_events: list[dict] 
     cal = rec.calibrated
     x, y = (rec["gx"], rec["gy"]) if cal else (rec["h"], rec["v"])
     unit = "deg" if cal else "eye widths"
-    closed = ev.closed_eye_mask(rec["blink_score"], rec["ear"], rec["frame_ok"])
+    closed = ev.closed_eye_mask(rec["blink_score"], ev.openness(rec), rec["frame_ok"])
 
     fig, axes = plt.subplots(4, 1, figsize=(14, 10), sharex=True,
                              gridspec_kw={"height_ratios": [3, 2, 2, 1]})

@@ -28,7 +28,7 @@ import torch.nn.functional as F
 
 from .nn_model import DEFAULT_WEIGHTS, IN_H, IN_W, TinyUNet, decode
 
-SCALE = 4  # cache is 4x smaller than the 640x480 frames
+SCALE = 4  # cache is 160x120, so errors are reported in 640x480-equivalent px (any source camera)
 
 
 def gaussian_targets(y: torch.Tensor, H: int, W: int, sigma: float = 1.5) -> torch.Tensor:
@@ -99,6 +99,8 @@ def main(argv=None):
     ap.add_argument("--bs", type=int, default=64)
     ap.add_argument("--lr", type=float, default=2e-3)
     ap.add_argument("--out", default=str(DEFAULT_WEIGHTS))
+    ap.add_argument("--init", help="start from these weights (fine-tune pupilnet.pt on your own camera's "
+                                   "frames; use a small --lr like 3e-4 and a different --out)")
     a = ap.parse_args(argv)
     torch.manual_seed(0)
     device = "mps" if torch.backends.mps.is_available() else "cpu"
@@ -107,6 +109,8 @@ def main(argv=None):
     Xva, Yva = np.load(c / "val_X.npy"), np.load(c / "val_y.npy")
     assert Xtr.shape[1:] == (IN_H, IN_W)
     model = TinyUNet().to(device)
+    if a.init:
+        model.load_state_dict(torch.load(a.init, map_location=device))
     print(f"device {device}; {sum(p.numel() for p in model.parameters()) / 1e6:.2f} M parameters; "
           f"train {len(Xtr)} frames, val {len(Xva)}")
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=1e-4)

@@ -57,6 +57,17 @@ def _runs(mask: np.ndarray) -> list[tuple[int, int]]:
     return list(zip(starts, ends))
 
 
+def openness(rec) -> np.ndarray:
+    """Per-frame eye-openness signal for closed_eye_mask: the eye aspect ratio (webcam), or on the
+    glasses camera the pupil detector's confidence, which drops as the lid covers the pupil. At 20-30 fps a
+    150 ms blink may never hide the pupil COMPLETELY in any frame, so 'pupil lost' alone undercounts blinks
+    (simulated OV2640: -28 to -59%); a confidence dip catches them (the Pupil Labs blink detector works this way)."""
+    ear = rec["ear"]
+    if np.isfinite(ear).any():
+        return ear
+    return rec["pupil_conf"]
+
+
 def closed_eye_mask(blink_score: np.ndarray, ear: np.ndarray, frame_ok: np.ndarray) -> np.ndarray:
     """Frames where the eyes are closed: the blink blendshape > 0.5, OR the
     eye aspect ratio drops below 70% of its own rolling ~1 s median.

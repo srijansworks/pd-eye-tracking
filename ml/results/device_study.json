@@ -1,0 +1,379 @@
+{
+  "conditions": {
+    "clean": {},
+    "gravity": {
+      "gravity": true
+    },
+    "gravity+fix": {
+      "gravity": true,
+      "fix": true
+    },
+    "noise_1mg": {
+      "noise": 0.001
+    },
+    "noise_2mg": {
+      "noise": 0.002
+    },
+    "wifi+strap": {
+      "wifi": true,
+      "strap": true
+    },
+    "realistic": {
+      "gravity": true,
+      "noise": 0.002,
+      "wifi": true,
+      "strap": true
+    },
+    "realistic+fix": {
+      "gravity": true,
+      "noise": 0.002,
+      "wifi": true,
+      "strap": true,
+      "fix": true
+    }
+  },
+  "models": {
+    "both": {
+      "kind": "logreg",
+      "n": 355,
+      "n_pd": 276,
+      "auc": {
+        "clean": {
+          "auc": 0.8823610346725372,
+          "ci": [
+            0.8442874741200828,
+            0.9159201426102406
+          ],
+          "balanced_accuracy_at_0_5": 0.787401394239589,
+          "mean_p_pd": 0.8289514930027828,
+          "mean_p_healthy": 0.3408347579615271,
+          "median_abs_change_vs_clean": 0.0,
+          "flipped_vs_clean": 0.0
+        },
+        "gravity": {
+          "auc": 0.8854797284901853,
+          "ci": [
+            0.8482804528071451,
+            0.9187605470915436
+          ],
+          "balanced_accuracy_at_0_5": 0.8136121812511465,
+          "mean_p_pd": 0.8193201226685083,
+          "mean_p_healthy": 0.314566559969354,
+          "median_abs_change_vs_clean": 0.015522128132456792,
+          "flipped_vs_clean": 0.056338028169014086
+        },
+        "gravity+fix": {
+          "auc": 0.88231517152816,
+          "ci": [
+            0.844792640857583,
+            0.9158994292237442
+          ],
+          "balanced_accuracy_at_0_5": 0.7801779490001834,
+          "mean_p_pd": 0.832701979472801,
+          "mean_p_healthy": 0.34837441596327623,
+          "median_abs_change_vs_clean": 0.0018926982422403649,
+          "flipped_vs_clean": 0.014084507042253521
+        },
+        "noise_1mg": {
+          "auc": 0.8811685929187306,
+          "ci": [
+            0.8432074986119403,
+            0.9142550701331189
+          ],
+          "balanced_accuracy_at_0_5": 0.7901073197578425,
+          "mean_p_pd": 0.8255089416253499,
+          "mean_p_healthy": 0.3350591604098197,
+          "median_abs_change_vs_clean": 0.0016431935135635227,
+          "flipped_vs_clean": 0.008450704225352112
+        },
+        "noise_2mg": {
+          "auc": 0.8828655292606862,
+          "ci": [
+            0.8452287470569545,
+            0.9162082286875052
+          ],
+          "balanced_accuracy_at_0_5": 0.7873784626674005,
+          "mean_p_pd": 0.8182316899444462,
+          "mean_p_healthy": 0.3202079065123164,
+          "median_abs_change_vs_clean": 0.004759827389467786,
+          "flipped_vs_clean": 0.02535211267605634
+        },
+        "wifi+strap": {
+          "auc": 0.885663181067694,
+          "ci": [
+            0.8444248810258784,
+            0.9204391273703318
+          ],
+          "balanced_accuracy_at_0_5": 0.7729545037607778,
+          "mean_p_pd": 0.840994030494508,
+          "mean_p_healthy": 0.34971970058645135,
+          "median_abs_change_vs_clean": 0.01686088754539783,
+          "flipped_vs_clean": 0.07323943661971831
+        },
+        "realistic": {
+          "auc": 0.8747477527059255,
+          "ci": [
+            0.83603002477695,
+            0.9080848500792701
+          ],
+          "balanced_accuracy_at_0_5": 0.784672537149147,
+          "mean_p_pd": 0.8115728622795523,
+          "mean_p_healthy": 0.33948600486731,
+          "median_abs_change_vs_clean": 0.03117964962239006,
+          "flipped_vs_clean": 0.08450704225352113
+        },
+        "realistic+fix": {
+          "auc": 0.8707117960007338,
+          "ci": [
+            0.8296857603550932,
+            0.9030095863914576
+          ],
+          "balanced_accuracy_at_0_5": 0.7304164373509447,
+          "mean_p_pd": 0.821801001161261,
+          "mean_p_healthy": 0.3708003641280575,
+          "median_abs_change_vs_clean": 0.024813191845167393,
+          "flipped_vs_clean": 0.09014084507042254
+        }
+      },
+      "most_shifted_realistic": [
+        [
+          "posture__acc_rms__mean",
+          2.9548844444722997
+        ],
+        [
+          "posture__acc_rms__max",
+          2.242309592587341
+        ],
+        [
+          "posture__acc_jerk_rms__mean",
+          1.5363807468151889
+        ],
+        [
+          "rest__acc_rms__mean",
+          1.1808731778918065
+        ],
+        [
+          "posture__acc_jerk_rms__max",
+          1.151454507615609
+        ],
+        [
+          "action__acc_rms__mean",
+          0.9182900604952114
+        ],
+        [
+          "action__acc_rms__max",
+          0.9127359855512582
+        ],
+        [
+          "rest__acc_relpower_low_1_3hz__mean",
+          0.7837600488764103
+        ]
+      ],
+      "most_shifted_realistic+fix": [
+        [
+          "posture__acc_rms__mean",
+          2.9259424662408695
+        ],
+        [
+          "posture__acc_rms__max",
+          2.1956787693192377
+        ],
+        [
+          "posture__acc_jerk_rms__mean",
+          1.5453875581539418
+        ],
+        [
+          "rest__acc_rms__mean",
+          1.1779213159180433
+        ],
+        [
+          "posture__acc_jerk_rms__max",
+          1.1563779540914554
+        ],
+        [
+          "rest__acc_rms__max",
+          0.7796011389020971
+        ],
+        [
+          "rest_dualtask__acc_rms__mean",
+          0.7284341856642957
+        ],
+        [
+          "rest__acc_power_low_1_3hz__mean",
+          0.7125141118955292
+        ]
+      ]
+    },
+    "single": {
+      "kind": "hgb",
+      "n": 355,
+      "n_pd": 276,
+      "auc": {
+        "clean": {
+          "auc": 0.8520454962392221,
+          "ci": [
+            0.8092989301138594,
+            0.8940348597055119
+          ],
+          "balanced_accuracy_at_0_5": 0.7186984039625757,
+          "mean_p_pd": 0.8259863731159932,
+          "mean_p_healthy": 0.4715995097030202,
+          "median_abs_change_vs_clean": 0.0,
+          "flipped_vs_clean": 0.0
+        },
+        "gravity": {
+          "auc": 0.8611263988259036,
+          "ci": [
+            0.8239005456197614,
+            0.9033102239435159
+          ],
+          "balanced_accuracy_at_0_5": 0.7340625573289304,
+          "mean_p_pd": 0.8188955742586973,
+          "mean_p_healthy": 0.4360390093232868,
+          "median_abs_change_vs_clean": 0.010479563395434432,
+          "flipped_vs_clean": 0.036619718309859155
+        },
+        "gravity+fix": {
+          "auc": 0.853558980003669,
+          "ci": [
+            0.8107520721461748,
+            0.894390067980119
+          ],
+          "balanced_accuracy_at_0_5": 0.7205099981654742,
+          "mean_p_pd": 0.8300670186614181,
+          "mean_p_healthy": 0.4740123511032144,
+          "median_abs_change_vs_clean": 0.00047056897834540923,
+          "flipped_vs_clean": 0.008450704225352112
+        },
+        "noise_1mg": {
+          "auc": 0.8575949367088608,
+          "ci": [
+            0.8154854200905559,
+            0.9003061072031268
+          ],
+          "balanced_accuracy_at_0_5": 0.7168868097596771,
+          "mean_p_pd": 0.8248738261092693,
+          "mean_p_healthy": 0.4551433938631396,
+          "median_abs_change_vs_clean": 0.0026337382942953624,
+          "flipped_vs_clean": 0.008450704225352112
+        },
+        "noise_2mg": {
+          "auc": 0.8554852320675106,
+          "ci": [
+            0.8131257629399492,
+            0.8972486550212577
+          ],
+          "balanced_accuracy_at_0_5": 0.7331682260135755,
+          "mean_p_pd": 0.8178511968622892,
+          "mean_p_healthy": 0.44418543240601865,
+          "median_abs_change_vs_clean": 0.010832437389212246,
+          "flipped_vs_clean": 0.01971830985915493
+        },
+        "wifi+strap": {
+          "auc": 0.8498440653091176,
+          "ci": [
+            0.8059438535284379,
+            0.8928836592506261
+          ],
+          "balanced_accuracy_at_0_5": 0.7132865529260686,
+          "mean_p_pd": 0.8266344354202089,
+          "mean_p_healthy": 0.4785967309989844,
+          "median_abs_change_vs_clean": 0.02924079482927394,
+          "flipped_vs_clean": 0.0676056338028169
+        },
+        "realistic": {
+          "auc": 0.8181067694001101,
+          "ci": [
+            0.7677745532631822,
+            0.8673382848266841
+          ],
+          "balanced_accuracy_at_0_5": 0.717735277930655,
+          "mean_p_pd": 0.7483900451875989,
+          "mean_p_healthy": 0.4187967599245307,
+          "median_abs_change_vs_clean": 0.0687370305470476,
+          "flipped_vs_clean": 0.1267605633802817
+        },
+        "realistic+fix": {
+          "auc": 0.8141166758392956,
+          "ci": [
+            0.7645770298296928,
+            0.8657850704126192
+          ],
+          "balanced_accuracy_at_0_5": 0.7213584663364521,
+          "mean_p_pd": 0.7558626494264868,
+          "mean_p_healthy": 0.43049218694784236,
+          "median_abs_change_vs_clean": 0.05859130721661121,
+          "flipped_vs_clean": 0.09859154929577464
+        }
+      },
+      "most_shifted_realistic": [
+        [
+          "posture__acc_rms",
+          2.8041486314170716
+        ],
+        [
+          "rest__acc_rms",
+          1.4622363627935264
+        ],
+        [
+          "posture__acc_jerk_rms",
+          1.4464647975680553
+        ],
+        [
+          "action__acc_rms",
+          0.8756644953080628
+        ],
+        [
+          "rest_dualtask__acc_rms",
+          0.7460730874438118
+        ],
+        [
+          "rest__acc_power_low_1_3hz",
+          0.6987530965171355
+        ],
+        [
+          "rest__acc_jerk_rms",
+          0.6849339006183073
+        ],
+        [
+          "entrainment__acc_rms",
+          0.6831588822527273
+        ]
+      ],
+      "most_shifted_realistic+fix": [
+        [
+          "posture__acc_rms",
+          2.775480160544813
+        ],
+        [
+          "posture__acc_jerk_rms",
+          1.4643376065191767
+        ],
+        [
+          "rest__acc_rms",
+          1.4636006348738564
+        ],
+        [
+          "rest_dualtask__acc_rms",
+          0.7481752194147807
+        ],
+        [
+          "rest__acc_jerk_rms",
+          0.6863463097095192
+        ],
+        [
+          "rest__acc_power_low_1_3hz",
+          0.6616809154251123
+        ],
+        [
+          "entrainment__acc_rms",
+          0.614755126589959
+        ],
+        [
+          "entrainment__acc_jerk_rms",
+          0.5762325538579617
+        ]
+      ]
+    }
+  }
+}
