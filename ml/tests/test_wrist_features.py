@@ -34,3 +34,24 @@ def test_parkinsonian_band_power_higher_for_5hz_tremor():
 def test_gravity_does_not_count_as_movement():
     acc, _ = synth(amp=0.0)
     assert wrist_features(acc, None)["acc_rms"] < 0.02
+
+
+def test_remove_gravity_recovers_movement_while_the_wrist_turns():
+    """Raw band data = movement + 1 g turning with the wrist. After remove_gravity the features match the
+    gravity-free signal PADS was recorded as; without it the 1-3 Hz band is swamped."""
+    from pdml.device_study import add_gravity
+    from pdml.wrist_features import remove_gravity, wrist_features
+    rng = np.random.default_rng(0)
+    t = np.arange(2048) / 100
+    gyro = np.zeros((1, 2048, 3))
+    gyro[0, :, 0] = 2.0 * np.sin(2 * np.pi * 1.5 * t)          # wrist rolling back and forth
+    gyro[0, :, 1] = 0.5 * np.sin(2 * np.pi * 0.7 * t)
+    move = np.zeros((1, 2048, 3)); move[0, :, 2] = 0.02 * np.sin(2 * np.pi * 5 * t)   # 5 Hz tremor
+    raw = move + add_gravity(gyro, rng)
+    clean = wrist_features(move[0], gyro[0])
+    naive = wrist_features(raw[0], gyro[0])
+    fixed = wrist_features(remove_gravity(raw, gyro)[0], gyro[0])
+    assert naive["acc_power_low_1_3hz"] - clean["acc_power_low_1_3hz"] > 5        # the problem
+    assert abs(fixed["acc_power_low_1_3hz"] - clean["acc_power_low_1_3hz"]) < 0.5  # the fix
+    assert fixed["acc_rms"] == pytest.approx(clean["acc_rms"], rel=0.02)
+    assert fixed["acc_peak_freq"] == pytest.approx(5.0, abs=0.5)

@@ -29,3 +29,8 @@ data/
 # per-participant scores derived from PADS (regenerate with pdml.wrist_oof); agent memory
 ml/results/*.npz
 .remember/
+# Wi-Fi credentials for the wrist firmware
+firmware/**/secrets.h
+# raw wrist recordings (participant data)
+ml/recordings/
+ml/results/*.features.pkl

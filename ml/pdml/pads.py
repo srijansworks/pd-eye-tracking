@@ -67,18 +67,38 @@ def load_patients(root: Path) -> dict[str, dict]:
     return out
 
 
-def participant_features(root: Path, pid: str) -> dict[str, float]:
+def pick_wrist(pid: str, mode: str) -> str | None:
+    """'both' -> None (two-wrist features). 'left'/'right' -> that wrist. 'random' -> a fixed coin flip per
+    person, which is what one band worn on whichever wrist looks like (we can't assume the worse side)."""
+    if mode == "both":
+        return None
+    if mode == "random":
+        return ("Left", "Right")[int(np.random.default_rng(int(pid)).integers(2))]
+    return mode.capitalize()
+
+
+def participant_features(root: Path, pid: str, wrist: str | None = None) -> dict[str, float]:
+    """wrist=None: both wrists -> mean / tremor-side / asymmetry features.
+    wrist='Left' or 'Right': ONE wrist only (a single band) -> '{group}__{feature}', no asymmetry."""
     per = defaultdict(list)          # (group, wrist, feature) -> values
     for f in sorted((root / "movement" / "timeseries").glob(f"{pid}_*Wrist.txt")):
         m = FNAME.match(f.name)
-        if not m or m.group(2) not in GROUP_OF:
+        if not m or m.group(2) not in GROUP_OF or (wrist and m.group(3) != wrist):
             continue
         acc, gyro = load_signal(f)
         if len(acc) < 256:
             continue
         for k, v in wrist_features(acc, gyro, FS).items():
             per[(GROUP_OF[m.group(2)], m.group(3), k)].append(v)
+    return aggregate(per, single=wrist is not None)
+
+
+def aggregate(per: dict, single: bool) -> dict[str, float]:
+    """(task group, 'Left'|'Right', feature) -> values  ==>  one participant's model features.
+    Shared by PADS and by our own band (pdml.wrist_model), so both get identical feature names."""
     feats: dict[str, float] = {}
+    if single:
+        return {f"{g}__{k}": float(np.mean(v)) for (g, _, k), v in per.items()}
     groups = {g for g, _, _ in per}
     names = {k for _, _, k in per}
     for g in groups:
@@ -104,20 +124,22 @@ def participant_features(root: Path, pid: str) -> dict[str, float]:
     return feats
 
 
-def build_table(data_dir: str | Path, limit: int | None = None):
-    """Return (X, feature_names, meta_rows) — one row per participant with movement data."""
+def build_table(data_dir: str | Path, limit: int | None = None, wrists: str = "both"):
+    """Return (X, feature_names, meta_rows) — one row per participant with movement data.
+    wrists: 'both' (default), 'left', 'right' or 'random' (see pick_wrist)."""
     root = find_root(data_dir)
     patients = load_patients(root)
     rows, metas = [], []
     for i, (pid, p) in enumerate(sorted(patients.items())):
         if limit and i >= limit:
             break
-        f = participant_features(root, pid)
+        w = pick_wrist(pid, wrists)
+        f = participant_features(root, pid, w)
         if not f:
             continue
         rows.append(f)
         metas.append({"id": pid, "condition": p.get("condition"), "age": p.get("age"),
-                      "gender": p.get("gender"), "handedness": p.get("handedness")})
+                      "gender": p.get("gender"), "handedness": p.get("handedness"), "wrist": w or "both"})
     names = sorted(set().union(*rows))
     X = np.array([[r.get(n, np.nan) for n in names] for r in rows], float)
     return X, names, metas

@@ -28,17 +28,19 @@ def main(argv=None):
     ap.add_argument("--data", required=True)
     ap.add_argument("--out", default="results/pads_wrist.json")
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--wrists", choices=["both", "left", "right", "random"], default="both",
+                    help="'random' = one band on an unknown wrist (the team's single M5StickS3)")
     a = ap.parse_args(argv)
 
     t0 = time.time()
-    X, names, meta = build_table(a.data, a.limit)
+    X, names, meta = build_table(a.data, a.limit, a.wrists)
     cond = np.array([m["condition"] for m in meta])
     age = np.array([m["age"] for m in meta], float)
     sex = np.array([1.0 if m["gender"] == "female" else 0.0 for m in meta])
     print(f"Loaded {len(meta)} participants, {len(names)} wrist features in {time.time() - t0:.0f}s")
     print("Conditions:", {c: int((cond == c).sum()) for c in sorted(set(cond))})
 
-    results = {"n_features": len(names), "conditions": {c: int((cond == c).sum()) for c in set(cond)},
+    results = {"wrists": a.wrists, "n_features": len(names), "conditions": {c: int((cond == c).sum()) for c in set(cond)},
                "comparisons": {}}
     comparisons = {
         "PD_vs_healthy": (cond == "Parkinson's", cond == "Healthy"),

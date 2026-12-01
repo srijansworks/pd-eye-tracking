@@ -21,7 +21,7 @@ Webcam ─▶ eye-tracking/ (Python: MediaPipe iris tracking → eye-movement ev
 | [`supabase/`](supabase/) | SQL migrations (schema, RLS, ingest functions, raw-media storage policy) + synthetic seed |
 | [`web/`](web/) | Next.js 15 API routes + minimal dashboard + DB/API tests (PGlite) |
 | [`ml/`](ml/) | Wrist tremor features, PADS loader, honest model evaluation, multi-sensor fusion |
-| [`docs/`](docs/) | [Research & decision](docs/RESEARCH.md) · [Eye tracking](docs/EYE_TRACKING.md) · [Backend](docs/BACKEND.md) · [Data format for teammates](docs/DATA_FORMAT.md) |
+| [`docs/`](docs/) | [Research & decision](docs/RESEARCH.md) · [Eye tracking](docs/EYE_TRACKING.md) · [Backend](docs/BACKEND.md) · [Data format for teammates](docs/DATA_FORMAT.md) · [Using the parts we bought (XIAO + OV2640, M5StickS3)](docs/SHEET1_HARDWARE.md) |
 
 ## Status
 **Implemented and tested**

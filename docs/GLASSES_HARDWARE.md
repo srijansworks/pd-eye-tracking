@@ -135,3 +135,16 @@ riding along the flex route.
 - Camera current, pod temperature, the FOV of the 800 × 600 mode and whether the filter fits the lens holder.
 - Pi 5 timings, power-bank runtime and the pack's weight.
 - Fit on a real face: the cradle is about 23 mm wide (head plus two LEDs) and 13 mm tall and tucks into the lower rim, so it blocks little (only the wearer's view below about 38° downward), but check it.
+
+## Sourcing check (2026-11-18): what was verified from vendor pages
+Read directly from vendor pages today. The earlier "Thanksbuyer SKU 103799" flex-head listing could **not** be found again by search, so do not plan around it.
+
+| Candidate | Verified | Not stated / unverified | Link |
+|---|---|---|---|
+| **Waveshare OV9281 1MP USB Camera (A)** (buy now) | $26.99; 25 x 25 mm; global shutter; MJPG 120 fps at 1280x720, 800x600, 640x480; 120 deg FOV (a search snippet said 105 deg: check on arrival); **no IR filter**; **M7 lens mount**; 5 V; Type-C plus SH1.0 4-pin cable; 0-50 C | UVC not stated (the wiki tests it with the Windows Camera app, so it behaves as UVC); current draw; stock | https://www.waveshare.com/ov9281-1mp-usb-camera-a.htm |
+| **CM Technology CMT-1MP-OV9281-C520** (rigid-flex, lightest at the eye) | controller board 25 x 18 mm; lens + flex 70 x 10 mm; UVC; MJPG 120 fps at 1280x800, 800x600; 210 fps at 640x400; **180 mW at 5 V**; 60 deg FOV; 0-60 C; 50 cm USB cable; global shutter | price, minimum order and shipping (email the maker); IR filter fitment | http://www.camera-module.com/product/globalshuttercameramodule/120fps-monochrome-global-shutter-usb-camera-ov9281.html (info@camera-module.com) |
+| InnoMaker U20CAM-9281M | UVC compliant; MJPG 120 fps at 1280x800, 800x600, 640x480; -20 to 70 C; headers for external trigger and strobe | board size, current, IR filter, lens mount | https://github.com/INNO-MAKER/U20CAM-9281M (Amazon B0CLRN9QRC) |
+| Arducam B0332 | 38 x 38 mm; 200 mA max at 5 V; UVC; MJPG up to 100 fps at 1280x800; 70 deg M12 lens; no IR filter; about $50-60 | too large for the eye | https://www.arducam.com/product/arducam-100fps-global-shutter-usb-camera-board-1mp-720p-ov9281-uvc-webcam-module-with-low-distortion-m12-lens-without-microphones-for-computer-laptop-android-device-and-raspberry-pi/ |
+
+Filter: Commonlands CBP850 850 nm bandpass, unmounted discs (about $9; 10 mm discs listed), https://commonlands.com/products/850nm-bandpass-filter . Whether a disc fits the M7 lens of the Waveshare board is **not verified**.
+Risks to test first: macOS may not honour 120 fps MJPG through OpenCV (check `effective_fps` in `eyetrack check-camera`); Waveshare current draw is unmeasured (use a USB power meter).

@@ -3,6 +3,7 @@
     python -m pdml.assess --eye ../eye-tracking/recordings/x/measurements.json --wrist-prob 0.7
     python -m pdml.assess --eye measurements.json --pads-id 123          # wrist score of a PADS person (demo)
     python -m pdml.assess --eye measurements.json --reference healthy_ref.json   # {"plr_latency": [mean, sd], ...}
+    python -m pdml.assess --eye measurements.json --wrist-rec recordings/visit01/wrist   # our own band (wrist_model)
 
 Prints which published markers were used, where the wearer sits relative to the published healthy
 and Parkinson's groups, and the combined score. It is a similarity score, not a diagnosis.
@@ -52,13 +53,20 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--eye", required=True, help="measurements.json from `eyetrack analyze`")
     ap.add_argument("--wrist-prob", type=float)
+    ap.add_argument("--wrist-rec", help="folder from `pdml.wrist_protocol`: scored with the saved wrist model")
     ap.add_argument("--pads-id", help="demo: use this PADS person's out-of-fold wrist score")
     ap.add_argument("--oof", default="results/pads_wrist_oof.npz")
     ap.add_argument("--reference", help="JSON {name: [mean, sd]} of healthy volunteers on our own glasses")
     ap.add_argument("--out")
     a = ap.parse_args(argv)
     ms = json.loads(Path(a.eye).read_text())["measurements"]
-    wp = a.wrist_prob
+    wp, wrist_detail = a.wrist_prob, None
+    if a.wrist_rec:
+        from .wrist_model import predict
+        wrist_detail = predict(Path(a.wrist_rec))
+        wp = wrist_detail["probability"]
+        print(f"wrist model {wrist_detail['model']}: tasks {wrist_detail['task_groups']}, "
+              f"feature coverage {wrist_detail['feature_coverage']:.0%}")
     if a.pads_id:
         d = np.load(a.oof, allow_pickle=True)
         keep = (d["condition"] == "Parkinson's") | (d["condition"] == "Healthy")
@@ -66,6 +74,8 @@ def main(argv=None):
         wp = float(d["p_healthy"][ids.index(a.pads_id)])
     ref = {k: tuple(v) for k, v in json.loads(Path(a.reference).read_text()).items()} if a.reference else None
     res = assess(ms, wp, ref)
+    if wrist_detail:
+        res["wrist"] = wrist_detail
     print(render(res))
     if a.out:
         Path(a.out).write_text(json.dumps(res, indent=2))
