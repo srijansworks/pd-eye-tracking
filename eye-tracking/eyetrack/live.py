@@ -128,7 +128,7 @@ def check_camera(index: int = 0, seconds: float = 10.0, show: bool = True, camer
     # Blink self-test: the user is asked to blink 3 times. If the tracker sees none,
     # blink measurements from this setup can't be trusted.
     from . import events as ev
-    closed = ev.closed_eye_mask(rec["blink_score"], rec["ear"], rec["frame_ok"])
+    closed = ev.closed_eye_mask(rec["blink_score"], ev.openness(rec), rec["frame_ok"])
     rep["blinks_detected"] = len(ev.detect_blinks(rec["t"], closed)) if len(rec) > 1 else 0
     rep["deepest_ear_dip"] = round(ev.ear_dip_depth(rec["ear"], rec["frame_ok"]), 3) if len(rec) > 10 else None
     # Stillness test: how much did head pose and the eye baseline change between
@@ -153,7 +153,20 @@ def check_camera(index: int = 0, seconds: float = 10.0, show: bool = True, camer
         adv.append("Fewer than 2 blinks detected although you were asked to blink 3 times: "
                    "blink measurements are NOT reliable with this setup (see deepest_ear_dip; "
                    "a real blink should dip well below 0.7).")
-    rep["advice"] = adv or ["Setup looks usable for webcam-grade measurements."]
+    if camera_type == "ir":
+        # Glasses camera: no face/iris; what matters is whether the pupil is found and how big it is.
+        found = (rec["blink_score"] == 0) & ok
+        rep["pupil_found_fraction"] = round(float(found.mean()), 3) if len(rec) else 0
+        rep["pupil_diameter_px_median"] = round(float(np.nanmedian(rec["pupil_px"][found])), 1) if found.any() else None
+        adv = [a for a in adv if not a.startswith(("Face lost", "Iris <", "Fewer than 2 blinks"))]
+        if rep["pupil_found_fraction"] < 0.9:
+            adv.append("Pupil found in < 90% of frames: check IR LEDs, focus, camera angle (eyelashes), IR-pass filter.")
+        if rep["pupil_diameter_px_median"] is not None and rep["pupil_diameter_px_median"] < 23:
+            adv.append("Pupil < 23 px across: light-reflex results will be unreliable. Move the camera closer (~16 mm at 400x296) or use 640x480.")
+        if rep["effective_fps"] < 120:
+            adv.append(f"{rep['effective_fps']:.0f} fps < 120: saccade latency is coarse and peak velocity is not "
+                       "measurable; pupil, light reflex, blinks and antisaccade errors are fine.")
+    rep["advice"] = adv or ["Setup looks usable."]
     rep["frames_raw"] = rec  # caller may save it
     return rep
 

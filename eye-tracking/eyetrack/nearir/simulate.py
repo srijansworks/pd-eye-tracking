@@ -27,7 +27,14 @@ def simulate_ir(fps: float = 120.0, seed: int = 1, duration_s: float | None = No
                 pupil_mm: float = 4.0, noise: float = 5.0, camera: EyeCamera | None = None,
                 protocol: str = "eye_v3", plr_amplitude_mm: float = 1.2, plr_latency_s: float = 0.24,
                 plr_tau_constrict_s: float = 0.15, plr_tau_redilate_s: float = 0.8,
-                **eye_kwargs) -> tuple[Recording, list[dict], dict]:
+                rolling_shutter_s: float = 0.0, jpeg_quality: int | None = None, contrast: float = 1.0,
+                method: str = "classic", **eye_kwargs) -> tuple[Recording, list[dict], dict]:
+    """Camera realism (defaults = an ideal global-shutter camera):
+    rolling_shutter_s  sensor readout time: rows are exposed one after another, so a moving pupil is skewed
+                       (OV2640 ~0.017 s at 400x296, ~0.033 s at 640x480; OV9281 = 0, global shutter)
+    jpeg_quality       re-encode every frame as JPEG at this OpenCV quality (ESP32 streams MJPEG)
+    contrast           < 1 = flatter image (colour sensor's weak 850 nm response, visible light without an IR-pass filter)
+    method             pupil detector, as `eyetrack --ir-method`"""
     from ..stimulus import PROTOCOLS
     cam = camera or EyeCamera()
     proto = PROTOCOLS[protocol](seed=seed)
@@ -39,7 +46,7 @@ def simulate_ir(fps: float = 120.0, seed: int = 1, duration_s: float | None = No
     T = th[-1] if duration_s is None else min(duration_s, th[-1])
     ts = np.arange(0, T, 1 / fps)
 
-    tracker = NearIRTracker()
+    tracker = NearIRTracker(method=method)
     rows, true_pupil_px = [], []
     resp, dt = 0.0, 1 / fps            # light-reflex constriction state (mm)
     for t in ts:
@@ -58,6 +65,21 @@ def simulate_ir(fps: float = 120.0, seed: int = 1, duration_s: float | None = No
                 lid = abs(2 * ph - 1)
         # Screen y is + downward; camera image y is + downward too.
         img, tr = render(cam, EyeState(ex, ey, pmm, lid), rng, noise=noise)
+        if rolling_shutter_s > 0:
+            ex1, ey1 = float(np.interp(t + rolling_shutter_s, th, gx)), float(np.interp(t + rolling_shutter_s, th, gy))
+            if abs(ex1 - ex) + abs(ey1 - ey) > 0.05:      # eye moving during readout: rebuild the frame strip by strip
+                strips = 6
+                for k in range(1, strips):
+                    tk = t + (k + 0.5) / strips * rolling_shutter_s
+                    part, _ = render(cam, EyeState(float(np.interp(tk, th, gx)), float(np.interp(tk, th, gy)), pmm, lid),
+                                     rng, noise=noise)
+                    r0, r1 = k * cam.height // strips, (k + 1) * cam.height // strips
+                    img[r0:r1] = part[r0:r1]
+        if contrast != 1.0:
+            img = np.clip(img.mean() + contrast * (img.astype(np.float32) - img.mean()), 0, 255).astype(np.uint8)
+        if jpeg_quality is not None:
+            import cv2
+            img = cv2.imdecode(cv2.imencode(".jpg", img, [cv2.IMWRITE_JPEG_QUALITY, jpeg_quality])[1], cv2.IMREAD_GRAYSCALE)
         ef = tracker.process(img, t)
         seg, tl = proto.at(t)
         target = seg.target(tl) if seg else (np.nan, np.nan)

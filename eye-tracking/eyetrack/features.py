@@ -101,7 +101,7 @@ def compute(rec: Recording, stim_events: list[dict]) -> tuple[list[dict], dict]:
     min_amp = 1.0 if cal else 0.007            # ~1 degree either way
     min_vel = 30.0 if cal else 0.0
 
-    closed = ev.closed_eye_mask(rec["blink_score"], rec["ear"], rec["frame_ok"])
+    closed = ev.closed_eye_mask(rec["blink_score"], ev.openness(rec), rec["frame_ok"])
     # Exclude frames around blinks: lids distort the iris landmarks.
     pad = max(1, int(round(0.05 * fps))) if math.isfinite(fps) else 1
     near_blink = np.convolve(closed.astype(int), np.ones(2 * pad + 1), "same") > 0
@@ -405,13 +405,29 @@ def compute(rec: Recording, stim_events: list[dict]) -> tuple[list[dict], dict]:
             if drop <= 0:
                 continue
             amps.append(drop / base)
-            onset = np.where(ps <= base - 0.1 * drop)[0]        # time to 10% of the constriction
-            if len(onset):
-                lats.append((tw[onset[0]] - t0) * 1000)
+            # Latency = time to 10% of the constriction, measured from the pupil size JUST before the flash
+            # (last 0.2 s; the pupil drifts, so a 0.5 s median can put the 10% line in the noise), and the
+            # first crossing that STAYS below the line for ~100 ms. A masked blink before the onset leaves a
+            # gap that the smoothing bridges with post-blink values (a fake early drop): skip that flash's latency.
+            near_m = (t >= t0 - 0.2) & (t < t0) & np.isfinite(pp)
+            b_lat = float(np.median(pp[near_m])) if near_m.sum() >= 2 else base
+            below = ps <= b_lat - 0.1 * (b_lat - ps.min())
+            m = max(2, int(round(0.10 * fps)))
+            onset = [i for i in range(len(below) - m + 1) if below[i:i + m].all()]
+            if onset:
+                i0 = onset[0]
+                gaps = np.diff(np.concatenate([[t0], tw[:i0 + 1]]))
+                if not (gaps > 0.1).any():
+                    lats.append((tw[i0] - t0) * 1000)
             vels.append(float(np.max(-np.gradient(ps, tw))))
         if amps:
             cover = len(amps) / len(flashes)
             fl = base_flags + (["low_temporal_resolution"] if fps < 60 else [])
+            # Simulated OV2640 (docs/SHEET1_HARDWARE.md): below ~20 px the light-reflex constriction is a few px,
+            # amplitude reads about half the truth and latency is erratic. Flag it and trust it less.
+            if np.nanmedian(pupil) < 20:
+                fl = fl + ["small_pupil"]
+                cover *= 0.3
             out.append(_m("plr_constriction_amplitude", float(np.median(amps)), "ratio", "plr", cover * found, fl,
                           n_flashes=len(amps), note="(baseline - minimum) / baseline pupil diameter"))
             if lats:
